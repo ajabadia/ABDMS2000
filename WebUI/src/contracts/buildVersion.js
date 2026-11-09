@@ -2,8 +2,9 @@
 
 export const BUILD_INFO = Object.freeze({
   version: "1.0.0",
-  buildNumber: "2026.11.06.1802",
-  timestamp: "2026-11-06T17:02:10.798Z",
+  buildNumber: "2026.11.09.1609",
+  timestamp: "2026-11-09T15:09:11.430Z",
+  sourceHash: "efc04efae6ad5df1401ff3665e88f5078cade3d66b37f0308d448b70851e8114",
   productName: "ABDMS2000",
   manufacturer: "ajabadia"
 });

@@ -1,0 +1,10 @@
+{
+  "$comment": "Huella del .wasm aceptada para este checkout. Un cambio deliberado se aprueba con `node Scripts/check_wasm_fingerprint.js --update` y se commitea junto al cambio que lo provoca.",
+  "emsdkVersion": "6.0.4",
+  "buildFlags": [
+    "emcmake cmake -G Ninja -S . -B build_wasm -DCMAKE_BUILD_TYPE=Release",
+    "cmake --build build_wasm --target ms2000_dsp"
+  ],
+  "sha256": "f65fafbc2d8565d7c6c3a6da834b494cb4e6b68717a7429161c43bb0ba9077ea",
+  "bytes": 358837
+}

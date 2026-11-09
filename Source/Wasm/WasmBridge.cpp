@@ -882,12 +882,4 @@ extern "C"
             ABDMS2000::g_wasmEngine->loadFactoryPreset(0);
         }
     }
-
-    WASM_EXPORT void randomizePatch()
-    {
-        if (ABDMS2000::g_wasmEngine)
-        {
-            // Randomize
-        }
-    }
 }
