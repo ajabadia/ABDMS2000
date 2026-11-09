@@ -1,17 +1,25 @@
-// SIN-GUARDIA: este script es un BUILD, no una migracion. Estampa la fecha y la
-// hora del momento en `Source/Core/BuildVersion.h` y en
-// `WebUI/src/contracts/buildVersion.js`, y despues empaqueta con Vite.
+// Este script es un BUILD, no una migracion: estampa el sello de build en
+// `Source/Core/BuildVersion.h` y `WebUI/src/contracts/buildVersion.js`, y despues
+// empaqueta con Vite.
 //
-// Que NO tenga `--check` es deliberado, y no un olvido: el contenido de esos dos
-// ficheros cambia en cada ejecucion POR DISENO —el sello de build es lo que son—,
-// asi que un check que los comparara seria rojo siempre. Un guard que solo puede
-// decir que no es un guard. Lo que protege a este script de pisar trabajo no es una
-// pregunta previa sino que los dos ficheros que toca son suyos y estan marcados
-// AUTO-GENERATED, y porque `WebUI/dist/` se reconstruye entero.
+// EL SELLO SOLO CAMBIA SI CAMBIAN LAS ENTRADAS. Antes reestampaba el reloj en cada
+// ejecucion, asi que recompilar sin tocar nada dejaba un diff sucio en dos
+// ficheros generados. Ahora el sello va atado a un hash del contenido de las
+// entradas de la WebUI (fuentes, index.html, assets, config de vite y el .wasm):
+// si no cambian, se conservan buildNumber y timestamp anteriores y los dos
+// ficheros ni se reescriben ni cambian de mtime. Un build de las mismas fuentes
+// ensena la misma version, igual que la huella del .wasm.
 //
-// Si algum dia este script deja de estampar el reloj y pasa a derivar sus salidas
-// de un contrato, esta linea se borra y se le anade `--check` como a los demas.
+// Que NO tenga `--check` sigue siendo deliberado: el sello es correcto tanto si
+// cambia como si no. Lo que necesita guardia (que el contrato generado y la
+// huella del wasm cuadren con el binario) lo cubre
+// `Scripts/check_wasm_fingerprint.js`.
+//
+// La huella del .wasm NO va en esos dos ficheros precisamente para no heredar el
+// sello: vive en `WebUI/src/contracts/wasmFingerprint.js`, que solo depende del
+// binario y sale identico en dos builds con el mismo wasm.
 import fs from 'fs';
+import crypto from 'crypto';
 import path from 'path';
 import { spawnSync } from 'child_process';
 import { fileURLToPath } from 'url';
@@ -25,44 +33,177 @@ const pad = (n) => String(n).padStart(2, '0');
 const buildNum = `${now.getFullYear()}.${pad(now.getMonth() + 1)}.${pad(now.getDate())}.${pad(now.getHours())}${pad(now.getMinutes())}`;
 const buildTime = now.toISOString();
 
-console.log(`Updating Build Version: ${buildNum} (${buildTime})...`);
+// Entradas del bundle de la WebUI. Quedan fuera `dist` (se reconstruye entero),
+// `abdbank` (copia vendoreada de otro repo, con su propio sync) y los propios
+// contratos generados, que no son fuente sino salida de este script.
+const SOURCE_INPUTS = [
+  'WebUI/src',
+  'WebUI/index.html',
+  'WebUI/vite.build.config.js',
+  'WebUI/public',
+  'WebUI/assets',
+];
+const GENERATED_CONTRACTS = new Set(['buildVersion.js', 'wasmFingerprint.js', 'wasmVersions.js']);
+
+function collectFiles(absPath, out) {
+  if (!fs.existsSync(absPath)) return;
+  if (fs.statSync(absPath).isFile()) {
+    out.push(absPath);
+    return;
+  }
+  for (const entry of fs.readdirSync(absPath, { withFileTypes: true })) {
+    if (entry.name === 'node_modules' || entry.name === 'dist') continue;
+    collectFiles(path.join(absPath, entry.name), out);
+  }
+}
+
+const sourceFiles = [];
+for (const rel of SOURCE_INPUTS) collectFiles(path.join(rootDir, rel), sourceFiles);
+// Orden estable y ruta normalizada: el hash tiene que salir igual en cualquier
+// maquina y sistema de ficheros para que dos builds del mismo contenido coincidan.
+sourceFiles.sort();
+const sourceHash = crypto.createHash('sha256');
+for (const abs of sourceFiles) {
+  if (GENERATED_CONTRACTS.has(path.basename(abs))) continue;
+  sourceHash.update(path.relative(rootDir, abs).split(path.sep).join('/'));
+  sourceHash.update('\0');
+  sourceHash.update(fs.readFileSync(abs));
+  sourceHash.update('\0');
+}
+const sourceHashHex = sourceHash.digest('hex');
+
+const buildHeaderPath = path.join(rootDir, 'Source', 'Core', 'BuildVersion.h');
+const buildJsPath = path.join(rootDir, 'WebUI', 'src', 'contracts', 'buildVersion.js');
+
+const previousBuildJs = fs.existsSync(buildJsPath) ? fs.readFileSync(buildJsPath, 'utf8') : '';
+const previousSourceHash = previousBuildJs.match(/sourceHash:\s*"([0-9a-f]{64})"/)?.[1] ?? null;
+const previousBuildNum = previousBuildJs.match(/buildNumber:\s*"([^"]+)"/)?.[1] ?? null;
+const previousBuildStamp = previousBuildJs.match(/buildStamp:\s*"([^"]+)"/)?.[1] ?? null;
+
+const sourcesUnchanged =
+  previousSourceHash === sourceHashHex && Boolean(previousBuildNum) && Boolean(previousBuildStamp);
+const stampedBuildNum = sourcesUnchanged ? previousBuildNum : buildNum;
+// El sello estable: numero de build + /Brepro, sin el reloj de compilacion.
+const stampedBuildStamp = sourcesUnchanged ? previousBuildStamp : `${buildNum}/Brepro`;
+
+console.log(
+  sourcesUnchanged
+    ? `WebUI sources unchanged since ${stampedBuildNum}: keeping the build stamp.`
+    : `Updating Build Version: ${stampedBuildNum} (stable build stamp: ${stampedBuildStamp})...`
+);
+
+// Escribir solo cuando el contenido cambia de verdad: un build sin cambios no
+// toca el fichero ni su mtime, y el diff queda limpio.
+function writeIfChanged(filePath, content) {
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  if (fs.existsSync(filePath) && fs.readFileSync(filePath, 'utf8') === content) {
+    console.log(`${path.relative(rootDir, filePath)} unchanged.`);
+    return;
+  }
+  fs.writeFileSync(filePath, content, 'utf8');
+}
 
 // 1. Generate Source/Core/BuildVersion.h
-const buildHeaderPath = path.join(rootDir, 'Source', 'Core', 'BuildVersion.h');
-fs.mkdirSync(path.dirname(buildHeaderPath), { recursive: true });
-
 const buildHeaderContent = `// AUTO-GENERATED BY build_webui.js - DO NOT EDIT MANUALLY
 #pragma once
 
 namespace ABDMS2000 {
     inline constexpr const char* kVersionString = "1.0.0";
-    inline constexpr const char* kBuildNumber = "${buildNum}";
-    inline constexpr const char* kBuildTimestamp = "${buildTime}";
+    inline constexpr const char* kBuildNumber = "${stampedBuildNum}";
+    inline constexpr const char* kBuildStamp = "${stampedBuildStamp}";
     inline constexpr const char* kProductName = "ABDMS2000";
     inline constexpr const char* kManufacturer = "ajabadia";
 }
 `;
 
-fs.writeFileSync(buildHeaderPath, buildHeaderContent, 'utf8');
+writeIfChanged(buildHeaderPath, buildHeaderContent);
 
 // 2. Generate WebUI/src/contracts/buildVersion.js
-const buildJsPath = path.join(rootDir, 'WebUI', 'src', 'contracts', 'buildVersion.js');
-fs.mkdirSync(path.dirname(buildJsPath), { recursive: true });
 
+// 1b. Huella del .wasm que sirve este build. La WebUI la compara con el SHA-256
+// del binario que carga de verdad, para delatar un .wasm viejo (dist/ sin
+// regenerar o una cache HTTP devolviendo un 200 con el binario anterior).
+// Se escribe en su propio fichero, sin fecha ni buildNumber, para que comparar
+// dos builds por sha sea un `cmp` limpio y no un diff lleno de ruido del reloj.
+const wasmPath = path.join(rootDir, 'WebUI', 'src', 'wasm', 'ms2000_dsp.wasm');
+const wasmFile = fs.existsSync(wasmPath) ? fs.readFileSync(wasmPath) : null;
+const wasmSha256 = wasmFile ? crypto.createHash('sha256').update(wasmFile).digest('hex') : null;
+const wasmShaLiteral = wasmSha256 ? JSON.stringify(wasmSha256) : 'null';
+const wasmBytesLiteral = String(wasmFile ? wasmFile.length : 0);
+console.log(`WASM fingerprint: ${wasmSha256 || '(missing)'} (${wasmBytesLiteral} bytes)`);
+
+// `sourceHash` es el estado que ata el sello a las entradas: si coincide con el
+// de la ultima vez, no hay nada nuevo que fechar.
 const buildJsContent = `// AUTO-GENERATED BY build_webui.js - DO NOT EDIT MANUALLY
 
 export const BUILD_INFO = Object.freeze({
   version: "1.0.0",
-  buildNumber: "${buildNum}",
-  timestamp: "${buildTime}",
+  buildNumber: "${stampedBuildNum}",
+  buildStamp: "${stampedBuildStamp}",
+  sourceHash: "${sourceHashHex}",
   productName: "ABDMS2000",
   manufacturer: "ajabadia"
 });
 `;
 
-fs.writeFileSync(buildJsPath, buildJsContent, 'utf8');
+writeIfChanged(buildJsPath, buildJsContent);
 
-console.log('Build version artifacts updated successfully!');
+// 2b. Huella del wasm, aislada del sello de version. Este fichero no lleva fecha
+// ni buildNumber a proposito: su contenido depende solo del binario, asi que dos
+// builds con el mismo .wasm lo generan byte a byte identico y se pueden comparar
+// con `cmp` (o con el sha que contiene) sin distinguir el ruido del reloj.
+const wasmFingerprintPath = path.join(rootDir, 'WebUI', 'src', 'contracts', 'wasmFingerprint.js');
+const wasmFingerprintContent = `// AUTO-GENERATED BY build_webui.js - DO NOT EDIT MANUALLY
+//
+// Huella del .wasm de este build, sin sello de version: solo depende del binario.
+// Dos builds con el mismo wasm producen este fichero identico.
+
+export const WASM_FINGERPRINT = Object.freeze({
+  sha256: ${wasmShaLiteral},
+  bytes: ${wasmBytesLiteral}
+});
+`;
+
+writeIfChanged(wasmFingerprintPath, wasmFingerprintContent);
+
+// 2c. Registro sha -> version de build del wasm. El binario NO lleva el sello
+// dentro a proposito: incrustarle la version romperia que dos builds salgan
+// identicos byte a byte, que es justo lo que se comprueba con `cmp`. Asi que la
+// version del modulo que carga la UI se resuelve contra este registro, que
+// ademas conserva los shas de builds anteriores: un .wasm viejo servido de dist/
+// o de una cache se puede fechar en vez de solo decir "el sha no cuadra". Un sha
+// ausente es un binario que no salio de un build de este checkout.
+const wasmVersionsPath = path.join(rootDir, 'WebUI', 'src', 'contracts', 'wasmVersions.js');
+const wasmVersions = {};
+if (fs.existsSync(wasmVersionsPath)) {
+  const previous = fs.readFileSync(wasmVersionsPath, 'utf8');
+  for (const match of previous.matchAll(/"([0-9a-f]{64})"\s*:\s*"([^"]+)"/g))
+    wasmVersions[match[1]] = match[2];
+}
+// La entrada usa el sello EFECTIVO, no el reloj de este arranque: un build sin
+// cambios conserva la version y no vuelve a escribir el registro (mismo criterio
+// que buildVersion.js).
+if (wasmSha256) wasmVersions[wasmSha256] = stampedBuildNum;
+const wasmVersionEntries = Object.keys(wasmVersions)
+  .sort()
+  .map((sha) => `  "${sha}": "${wasmVersions[sha]}"`)
+  .join(',\n');
+const wasmVersionsContent = `// AUTO-GENERATED BY build_webui.js - DO NOT EDIT MANUALLY
+//
+// Registro sha256 -> version de build del .wasm. El binario no lleva el sello
+// dentro porque eso romperia su reproducibilidad byte a byte, asi que la version
+// del modulo que carga la UI se resuelve aqui. Se conservan los shas de builds
+// anteriores para poder fechar un .wasm viejo; un sha ausente significa que el
+// binario no salio de un build de este checkout.
+
+export const WASM_VERSIONS = Object.freeze({
+${wasmVersionEntries}
+});
+`;
+
+writeIfChanged(wasmVersionsPath, wasmVersionsContent);
+
+console.log('Build version artifacts ready.');
 
 // 3. Empaquetado Vite del WebUI (Fase 3 del plan DRY): el build nativo embebe
 // dist/ (imports @abdsynths/* ya resueltos) en lugar de los fuentes crudos.
