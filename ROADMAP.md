@@ -203,6 +203,7 @@ los cierres del contrato; doble cierre = no-op). Suite: vitest **134/134**.
    - *Enfoque práctico*:
      1. **Corto plazo (Sprint 0 y Sprint 3)**: Reparar la compilación de `WasmBridge.cpp` (`PatchDestination` / `.destination`), el divisor erróneo `/ 127.0f` en LFO1/LFO2 y el despacho de `setTempoBPM` / `Conversion.gen.h`.
      2. **Sinergia con RT-Safety (Sprint 1)**: Al sustituir las búsquedas por string del `APVTS` en `SynthEngine` por una tabla pre-cacheada de punteros/valores indexados por enum, `SynthEngine` quedará prácticamente desacoplado de `APVTS` sin esfuerzo extra.
+|**V6** | **Swing por perfil** | **Hecho** | Los tres perfiles (MS2000, microKORG, Advanced) tienen swing de arpegiador. El MS2000 lo documenta el byte `0x24` en su MIDI Implementation (`0..127 = 0..+100 %, 128..255 = -100..-1 %`); microKORG y Advanced comparten la misma funcionalidad. El control SWING en la UI afecta a los tres perfiles mediante `setSwing` en SynthEngine y WasmBridge.|
 3. **Respeto estricto a la Fuente Única de Verdad en `BankManager` (`AGENTS.md`)**:
    - No mantener forks divergentes en `WebUI/abdbank/`.
    - Separar claramente las correcciones del contenedor modal del synth (`WebUI/src/components/bank/BankManagerModal.js` y `mountBankManager.js`) de las correcciones del contenido bancario (`WebUI/abdbank/`), aplicando un *guard* de montaje e inhibición de atajos cuando el modal está oculto (`overlay.hidden === true`) y registrando el cambio para portarlo al repositorio canónico (`ABDBankManager` / `ABDShared`).
