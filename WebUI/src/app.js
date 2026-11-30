@@ -29,6 +29,7 @@ import { createKeyboard } from '@abdsynths/midi-keyb';
 import { ThemeSwitcher, mountFitStage, createAboutDialog, createLiveSysExInspector } from '@abdsynths/shared/components';
 import { buildWriteCompletedNotice } from '@abdsynths/shared/components';
 import '@abdsynths/shared/styles/components/widgets.css';
+import '@abdsynths/shared/styles/components/unit-kit.css';
 import '@abdsynths/shared/styles/components/skins-junio.css';
 import '@abdsynths/shared/styles/components/about-dialog.css';
 import '@abdsynths/shared/styles/components/live-sysex-inspector.css';
@@ -1431,13 +1432,38 @@ function renderArpDrawer(container) {
     size: 'md',
   });
 
+  // S7: Divergencia guardado/efectivo visible
+  const savedArpRes = paramStore.get('arpResolution') || 3;
+  const { effective, changed, original, effectiveLabel } = effectiveArpResolution(savedArpRes, synthMode);
+  const hasDivergence = changed;
+
+  // Render resolution selector with profile-aware options
   new ABDSegmented(container.querySelector('#drawer-sel-arp-res'), {
     paramId: 'arpResolution',
     label: 'RESOLUTION',
-    options: arpResolutions,
+    options: arpResolutionOptions(synthMode),
     layout: 'grid-6',
     size: 'sm',
   });
+
+  // S7: Display divergence if present, after the resolution selector
+  if (hasDivergence) {
+    const warningDiv = document.createElement('div');
+    warningDiv.id = 'arp-divergence-warning';
+    warningDiv.style.cssText = 'display: flex; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid rgba(255,0,0,0.2); border-bottom: 1px solid rgba(255,0,0,0.2); background: rgba(255,0,0,0.04); margin: 8px 0;';
+    warningDiv.innerHTML = `<span style="color: #ff0000; font-weight: bold;">S7: Divergencia detectada</span><span style="color: rgba(255,255,255,0.8);">Guardado: <strong>${formatArpResolutionDisplay(savedArpRes, synthMode)}</strong></span><span style="color: rgba(255,255,255,0.8);">Efectivo: <strong>${effectiveLabel}</strong></span><button id="btn-arp-adopt-effective" class="card-action-btn" style="padding: 4px 8px; font-size: 10px;">Aplicar eficaz</button>`;
+    // Insert after the resolution selector div
+    const resSelector = container.querySelector('#drawer-sel-arp-res');
+    if (resSelector && resSelector.parentElement) {
+      resSelector.parentElement.insertBefore(warningDiv, resSelector.nextSibling);
+    }
+    container.querySelector('#btn-arp-adopt-effective')?.addEventListener('click', () => {
+      // Adopt the effective resolution explicitly, without silent rewrite
+      paramStore.set('arpResolution', effective);
+      bridge.setParam('arpResolution', effective);
+      renderArpDrawer(container);
+    });
+  }
 
   new ABDKnob(container.querySelector('#drawer-ctrl-arptempo'), {
     paramId: 'arpTempo', label: 'TEMPO', min: 20, max: 300, defaultValue: 120, size: 50,
@@ -3247,6 +3273,8 @@ function saveCurrentPatch() {
   devLog('[Menu Action]: Save Patch - exporting current patch as .syx');
 }
 
+let lastSysexFileName = '';
+
 function triggerSysexFileInput() {
   const fileInput = document.createElement('input');
   fileInput.type = 'file';
@@ -3256,6 +3284,10 @@ function triggerSysexFileInput() {
   fileInput.onchange = (e) => {
     const file = e.target.files[0];
     if (!file) return;
+
+    // Guard: skip if the same file is selected again (prevents double-import)
+    if (file.name === lastSysexFileName) return;
+    lastSysexFileName = file.name;
 
     const reader = new FileReader();
     reader.onload = (loadEvt) => {
