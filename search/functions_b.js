@@ -17,5 +17,6 @@ var searchData=
   ['loadraw16bitle_14',['loadRaw16BitLE',['../namespaceABDMS2000_1_1WavetableLoader.html#ab0494f2ab2ed734590d62aedeb81f477',1,'ABDMS2000::WavetableLoader']]],
   ['loadwav_15',['loadWav',['../namespaceABDMS2000_1_1WavetableLoader.html#a56620ea654e8c7afc513b575d4ab86f7',1,'ABDMS2000::WavetableLoader']]],
   ['loadwavtoslot_16',['loadWavToSlot',['../classABDMS2000_1_1DWGSTables.html#a5e6856a2cdc83fcb97f203f18c3cbfad',1,'ABDMS2000::DWGSTables']]],
-  ['log_17',['log',['../classABDMS2000_1_1AppLogger.html#a535b1e855d4697d801d2f79aab4eb356',1,'ABDMS2000::AppLogger']]]
+  ['log_17',['log',['../classABDMS2000_1_1AppLogger.html#a535b1e855d4697d801d2f79aab4eb356',1,'ABDMS2000::AppLogger']]],
+  ['logmessage_18',['logMessage',['../classABDMS2000_1_1Tests_1_1TransferTests.html#a964637f45b40ec127c990802b1451e76',1,'ABDMS2000::Tests::TransferTests']]]
 ];

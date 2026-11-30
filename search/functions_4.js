@@ -10,8 +10,9 @@ var searchData=
   ['envelopefollower_7',['EnvelopeFollower',['../classABDMS2000_1_1EnvelopeFollower.html#a8e5631cdf366f29bbc8ca465c65466fe',1,'ABDMS2000::EnvelopeFollower']]],
   ['equalizer_8',['Equalizer',['../classABDMS2000_1_1Equalizer.html#abf2d1717f31559d672748bbb93b5c0e9',1,'ABDMS2000::Equalizer']]],
   ['evaluate_9',['evaluate',['../classABDMS2000_1_1VirtualPatchMatrix.html#aa4a6d3b0af5527f6b0b958255b4c0476',1,'ABDMS2000::VirtualPatchMatrix']]],
-  ['exportbank_10',['exportBank',['../classABDMS2000_1_1MS2000SysExExporter.html#a82842d9ace2cdaf6f9bdeb57216b53fb',1,'ABDMS2000::MS2000SysExExporter']]],
-  ['exportprogramshim_11',['exportProgramShim',['../namespaceABDMS2000.html#acce320945fbf1f72359b9f7c0464ac64',1,'ABDMS2000']]],
-  ['exportsingleprogram_12',['exportSingleProgram',['../classABDMS2000_1_1MS2000SysExExporter.html#ad784d0c0b0d0a120c07f631efa7b101d',1,'ABDMS2000::MS2000SysExExporter']]],
-  ['extractbits_13',['extractBits',['../structABDMS2000_1_1MS2000HardwareProgram.html#aaa525e27769777d366ae4c4eba93d05a',1,'ABDMS2000::MS2000HardwareProgram']]]
+  ['expect_10',['expect',['../classABDMS2000_1_1Tests_1_1TransferTests.html#a80fca660f0c391409192a4f3b23e51aa',1,'ABDMS2000::Tests::TransferTests::expect(arpLastStepValue &gt;=0.0f &amp;&amp;arpLastStepValue&lt;=1.0f, &quot;NRPN 0,9 (arpLastStep) processed - value in valid range&quot;)'],['../classABDMS2000_1_1Tests_1_1TransferTests.html#abb48b981e572f670af41146e07b94ecf',1,'ABDMS2000::Tests::TransferTests::expect(modSeqOnValue &gt; 0.0f, &quot;CC#89 (modSeqOn) IS resolved and emitted even in microKORG mode&quot;)'],['../classABDMS2000_1_1Tests_1_1TransferTests.html#a2b436e3ecaadc1826a9305e35b7fcab6',1,'ABDMS2000::Tests::TransferTests::expect(arpOnValue &gt; 0.0f, &quot;NRPN 0,2 (arpOn) IS resolved and emitted&quot;)']]],
+  ['exportbank_11',['exportBank',['../classABDMS2000_1_1MS2000SysExExporter.html#a82842d9ace2cdaf6f9bdeb57216b53fb',1,'ABDMS2000::MS2000SysExExporter']]],
+  ['exportprogramshim_12',['exportProgramShim',['../namespaceABDMS2000.html#acce320945fbf1f72359b9f7c0464ac64',1,'ABDMS2000']]],
+  ['exportsingleprogram_13',['exportSingleProgram',['../classABDMS2000_1_1MS2000SysExExporter.html#ad784d0c0b0d0a120c07f631efa7b101d',1,'ABDMS2000::MS2000SysExExporter']]],
+  ['extractbits_14',['extractBits',['../structABDMS2000_1_1MS2000HardwareProgram.html#aaa525e27769777d366ae4c4eba93d05a',1,'ABDMS2000::MS2000HardwareProgram']]]
 ];

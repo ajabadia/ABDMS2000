@@ -212,7 +212,7 @@ var sectionId = 'dynsection-1';
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="classABDMS2000_1_1Arpeggiator.html" target="_top" xlink:title="Musical Arpeggiator with Tempo Sync, Octave Multi&#45;Range, and Swing.">
+<g id="a_Node000009"><a xlink:href="classABDMS2000_1_1Arpeggiator.html" target="_top" xlink:title="Compatibility adapter for ABDMS2000 delegating to abd::synth::GrooveArpeggiator (ABDShared::SynthCore...">
 <polygon fill="white" stroke="#666666" points="723,-263.75 584,-263.75 584,-243 723,-243 723,-263.75"/>
 <text xml:space="preserve" text-anchor="middle" x="653.5" y="-250.25" font-family="Helvetica,sans-Serif" font-size="10.00">ABDMS2000::Arpeggiator</text>
 </a>

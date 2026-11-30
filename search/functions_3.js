@@ -11,7 +11,7 @@ var searchData=
   ['domaintowire_8',['domainToWire',['../namespaceconversion.html#a49117ef7fc0c10e61a7cd29ea26898a3',1,'conversion::domainToWire(const ParameterMeta &amp;entry, float domain) noexcept'],['../namespaceconversion.html#a5666fa49c0c9bbc0fd174451ff7221b1',1,'conversion::domainToWire(const char *id, float domain) noexcept']]],
   ['drainuimidievents_9',['drainUiMidiEvents',['../classABDMS2000_1_1SynthEngine.html#a6fd6224b55e99a508e248280eb9e0e01',1,'ABDMS2000::SynthEngine']]],
   ['dummyfixture_10',['dummyFixture',['../namespaceABDMS2000_1_1Tests.html#a8ef871e45083c53884ef59f602c1090e',1,'ABDMS2000::Tests']]],
-  ['dummyprocessor_11',['DummyProcessor',['../classABDMS2000_1_1Tests_1_1DummyProcessor.html#a6e933d8732b31211f64be14ae8372080',1,'ABDMS2000::Tests::DummyProcessor']]],
+  ['dummyprocessor_11',['DummyProcessor',['../classABDMS2000_1_1Tests_1_1DummyProcessor.html#a6e933d8732b31211f64be14ae8372080',1,'ABDMS2000::Tests::DummyProcessor::DummyProcessor()'],['../classABDMS2000_1_1Tests_1_1TransferTests_1_1DummyProcessor.html#a608339dcd2e202f6d7b7c866bd7aff1a',1,'ABDMS2000::Tests::TransferTests::DummyProcessor::DummyProcessor()']]],
   ['dummysynthfixture_12',['DummySynthFixture',['../structABDMS2000_1_1Tests_1_1DummySynthFixture.html#ae13df3e8e31c08d0b2242773017580c5',1,'ABDMS2000::Tests::DummySynthFixture']]],
   ['dump_13',['dump',['../namespaceABDMS2000_1_1ms2kipl.html#aeb25bfe2807d6834ff9e3e8f26788604',1,'ABDMS2000::ms2kipl']]],
   ['dwgsoscillator_14',['DWGSOscillator',['../classABDMS2000_1_1DWGSOscillator.html#a75d8b74acd1b747dc242ce4bcbf9c100',1,'ABDMS2000::DWGSOscillator']]]

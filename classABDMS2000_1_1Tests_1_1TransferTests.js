@@ -1,5 +1,31 @@
 var classABDMS2000_1_1Tests_1_1TransferTests =
 [
+    [ "DummyProcessor", "classABDMS2000_1_1Tests_1_1TransferTests_1_1DummyProcessor.html", "classABDMS2000_1_1Tests_1_1TransferTests_1_1DummyProcessor" ],
     [ "TransferTests", "classABDMS2000_1_1Tests_1_1TransferTests.html#a076271c55e43db8d46572d5578a4fa8a", null ],
-    [ "runTest", "classABDMS2000_1_1Tests_1_1TransferTests.html#a31965601035b735e89a50785f8eb4ebd", null ]
+    [ "addEvent", "classABDMS2000_1_1Tests_1_1TransferTests.html#a5053339db7c8d5e55b2d0e1c589828ed", null ],
+    [ "apvts", "classABDMS2000_1_1Tests_1_1TransferTests.html#aa7550b5c0e01fa8831806a7d8e3f4cee", null ],
+    [ "beginTest", "classABDMS2000_1_1Tests_1_1TransferTests.html#a3d323ae626f60e28cf8616f22003370a", null ],
+    [ "expect", "classABDMS2000_1_1Tests_1_1TransferTests.html#a80fca660f0c391409192a4f3b23e51aa", null ],
+    [ "expect", "classABDMS2000_1_1Tests_1_1TransferTests.html#a2b436e3ecaadc1826a9305e35b7fcab6", null ],
+    [ "expect", "classABDMS2000_1_1Tests_1_1TransferTests.html#abb48b981e572f670af41146e07b94ecf", null ],
+    [ "if", "classABDMS2000_1_1Tests_1_1TransferTests.html#a6fbd6327cb70b0cd909b71d83a7faca3", null ],
+    [ "if", "classABDMS2000_1_1Tests_1_1TransferTests.html#a0d5dddc3a2cfad234f8686e5c94c0b85", null ],
+    [ "if", "classABDMS2000_1_1Tests_1_1TransferTests.html#a143247839b08b19e76aa56e6d42ab419", null ],
+    [ "if", "classABDMS2000_1_1Tests_1_1TransferTests.html#a1a1efd30b9ff04ed8193327dcceaac41", null ],
+    [ "logMessage", "classABDMS2000_1_1Tests_1_1TransferTests.html#a964637f45b40ec127c990802b1451e76", null ],
+    [ "MS2000PatchBuilder::buildInitPatch", "classABDMS2000_1_1Tests_1_1TransferTests.html#a7568664ac5cf679feb06b68675e93826", null ],
+    [ "NRPNParser::appendNRPNToBuffer", "classABDMS2000_1_1Tests_1_1TransferTests.html#a221c2af658e6204a899b13da3f67f5ae", null ],
+    [ "NRPNParser::appendNRPNToBuffer", "classABDMS2000_1_1Tests_1_1TransferTests.html#ab73e0f3bf082c127958b8942d6bcd3d3", null ],
+    [ "processIncomingMidi", "classABDMS2000_1_1Tests_1_1TransferTests.html#a18175921df38f7968a93c12c15e053d9", null ],
+    [ "processIncomingMidi", "classABDMS2000_1_1Tests_1_1TransferTests.html#a0b73e20b1d2bdea2cab133a7e5468da7", null ],
+    [ "processIncomingMidi", "classABDMS2000_1_1Tests_1_1TransferTests.html#a94672a56c19bf24b08e2e9d45085e9c9", null ],
+    [ "runTest", "classABDMS2000_1_1Tests_1_1TransferTests.html#a31965601035b735e89a50785f8eb4ebd", null ],
+    [ "telemetry", "classABDMS2000_1_1Tests_1_1TransferTests.html#a489c47da17b6b6933eb19e4342e82177", null ],
+    [ "arpLastStepValue", "classABDMS2000_1_1Tests_1_1TransferTests.html#a190ec0bba070a20cee3c88835f82c7b2", null ],
+    [ "arpOnBuf", "classABDMS2000_1_1Tests_1_1TransferTests.html#acd88ae02880bc4843a035320c7116754", null ],
+    [ "arpOnValue", "classABDMS2000_1_1Tests_1_1TransferTests.html#a68b872e4ab3d163a72cfd3b5f405520d", null ],
+    [ "ccBuf", "classABDMS2000_1_1Tests_1_1TransferTests.html#ab2d5b3a6885a225b0c99605c09117d9d", null ],
+    [ "modSeqOnValue", "classABDMS2000_1_1Tests_1_1TransferTests.html#a0a0d086ec81086f797628c8173079f25", null ],
+    [ "nrpnBuf", "classABDMS2000_1_1Tests_1_1TransferTests.html#a3541f3479cd112aef90c6f13c097ff0b", null ],
+    [ "processor", "classABDMS2000_1_1Tests_1_1TransferTests.html#aab69d9bcd6550ddef1f6eb02940e161e", null ]
 ];

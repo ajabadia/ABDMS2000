@@ -1,7 +1,9 @@
 <map id="Source/DSP/Sequencer/Arpeggiator.h" name="Source/DSP/Sequencer/Arpeggiator.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,173,50"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="12,98,78,126"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="80,49,62,85,57,82,75,52"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="102,98,164,126"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="102,48,121,84,116,84,99,53"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="215,5,382,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,98,232,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="253,50,162,94,160,89,248,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="256,98,341,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="300,48,301,84,296,81,297,52"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="365,98,427,126"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="325,48,371,88,366,87,323,53"/>
 </map>

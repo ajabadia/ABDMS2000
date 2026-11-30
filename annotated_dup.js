@@ -94,7 +94,6 @@ var annotated_dup =
       [ "PluginProcStaticInit", "structABDMS2000_1_1PluginProcStaticInit.html", "structABDMS2000_1_1PluginProcStaticInit" ],
       [ "ABDMS2000AudioProcessor", "classABDMS2000_1_1ABDMS2000AudioProcessor.html", "classABDMS2000_1_1ABDMS2000AudioProcessor" ],
       [ "ScopeFloatingWindow", "classABDMS2000_1_1ScopeFloatingWindow.html", "classABDMS2000_1_1ScopeFloatingWindow" ],
-      [ "LCDScreenText", "structABDMS2000_1_1LCDScreenText.html", "structABDMS2000_1_1LCDScreenText" ],
       [ "LCDMenuFormatter", "classABDMS2000_1_1LCDMenuFormatter.html", "classABDMS2000_1_1LCDMenuFormatter" ],
       [ "FactoryPreset", "structABDMS2000_1_1FactoryPreset.html", "structABDMS2000_1_1FactoryPreset" ],
       [ "MS2000FactoryBank", "classABDMS2000_1_1MS2000FactoryBank.html", "classABDMS2000_1_1MS2000FactoryBank" ],

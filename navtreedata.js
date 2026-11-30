@@ -267,24 +267,24 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "ABDSynthsSysEx_8h.html",
-"classABDMS2000_1_1ABDMS2000AudioProcessor.html#a66264fc491a9190c23991f25bd63a426",
-"classABDMS2000_1_1BridgeActions.html#a7672d267ab70ad0274fe08be1eb00b79",
-"classABDMS2000_1_1HardwareEffects_1_1HardwareDelay.html#a9fabb38c14d0c9f3cd3d3707647e7e5f",
-"classABDMS2000_1_1MIDITelemetryManager.html#a2c056fe51909ecfdb77ab7966f6b964a",
-"classABDMS2000_1_1MS2KVocoder16Band.html#a4dc6caed863c675bd963ea120c1ecd2a",
-"classABDMS2000_1_1NoiseGenerator.html",
-"classABDMS2000_1_1SynthEngine.html#ae38884400046eea9733b315104fc9261",
-"classABDMS2000_1_1Tests_1_1PortamentoTests.html",
-"classABDMS2000_1_1VoiceManager.html#a1a6d70866330fec2fabbb37290954e95",
-"functions_func_~.html",
-"namespaceABDMS2000.html#a10c78a00754eca46cbfbb6392cbc6463",
-"namespaceABDMS2000_1_1DSPUtils.html#a17930b1878a7c02e6e5d9ccb1a62a1ff",
-"namespaceABDMS2000_1_1ParamIDs.html#a8e1a1a86a80221656ec23425e04beedd",
-"namespaceABDMS2000_1_1Tests.html#accea6ccf4badadd34c33ae96534a3036aea513c41388c0aaca8d225601b965960",
-"structABDMS2000_1_1FirmwareTables_1_1HardwareFilterResonanceCoeffs.html#aa6c7261840d3a4aad28212784e177ec4",
-"structABDMS2000_1_1MS2000HardwareProgram.html#aea8d5353a95c1b1a31b9aa9a13ca8a4a",
-"structABDMS2000_1_1PatchModulationOutputs.html#a3cef0faef1409a1655eb8fd16463f058",
-"structABDMS2000_1_1VoiceParameters.html#aa87b0898d3a8d3c7ce222950449d34d9"
+"classABDMS2000_1_1ABDMS2000AudioProcessor.html#a76fc6a5eece915c05be0b1e47c94c628",
+"classABDMS2000_1_1DWGSOscillator.html",
+"classABDMS2000_1_1HardwareEffects_1_1HardwarePhaser.html#a10e676f73efbbef739cf8b1ea11c0a0e",
+"classABDMS2000_1_1MIDITelemetryManager.html#ae42039c80a46d56099a79e2c9b8147c6",
+"classABDMS2000_1_1MS2KVocoder16Band.html#a8e05d9297ec1dcd9c620ae73d3296bba",
+"classABDMS2000_1_1SynthEngine.html#a045561901d899f6e1c159f5abea23f07",
+"classABDMS2000_1_1SysExManager.html#a7a6980931429f78b05e9947acb9c360a",
+"classABDMS2000_1_1Tests_1_1TransferTests.html#abb48b981e572f670af41146e07b94ecf",
+"classABDMS2000_1_1Voice.html#ad8c87624f757a91f560b790a754ae6de",
+"functions_func_b.html",
+"md_DOCS_2korg__ms2000__menu__map.html#autotoc_md18",
+"namespaceABDMS2000_1_1Constants.html#ab48887f9a4bd1cef9b064b5d16a44e7c",
+"namespaceABDMS2000_1_1ParamIDs.html#a780e76040f205def7c46803cbca0bea3",
+"namespaceABDMS2000_1_1Tests.html#aa0582c93f0183844c35755d7a5f3c32e",
+"structABDMS2000_1_1FirmwareTables_1_1HardwareFilterModeCoeffs.html#a6c31d71177fa738a193bc62d3369dc60",
+"structABDMS2000_1_1MS2000HardwareProgram.html#acdf25c4e1335be19c3ad9100fb2226bd",
+"structABDMS2000_1_1ParameterMeta.html#ac76d6b5b1cc4cb442a51d5b852d09e46",
+"structABDMS2000_1_1VoiceParameters.html#a8dd85dea60237f86bd9c0a2f0dc5a06b"
 ];
 
 var SYNCONMSG = 'pulsar para deshabilitar sincronización';

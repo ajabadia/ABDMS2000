@@ -1,5 +1,9 @@
 <map id="ABDMS2000::Tests::TransferTests" name="ABDMS2000::Tests::TransferTests">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,81,208,126"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="52,5,161,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,47,109,81,104,79,105,51"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,200,208,245"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="30,91,140,118"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,132,105,200,100,199,88,136"/>
+<area shape="rect" id="Node000003" href="$classABDMS2000_1_1Tests_1_1TransferTests_1_1DummyProcessor.html" title=" " alt="" coords="164,82,366,127"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="226,136,138,202,135,197,220,137"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="187,5,343,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="267,46,268,83,263,81,264,51"/>
 </map>

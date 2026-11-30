@@ -2,11 +2,11 @@ var searchData=
 [
   ['abdms2000audioprocessor_0',['ABDMS2000AudioProcessor',['../classABDMS2000_1_1ABDMS2000AudioProcessor.html#aec5d33ba3eb8ca8f7fe618e37f87c745',1,'ABDMS2000::ABDMS2000AudioProcessor']]],
   ['abdms2000audioprocessoreditor_1',['ABDMS2000AudioProcessorEditor',['../classABDMS2000_1_1ABDMS2000AudioProcessorEditor.html#a796df72282805b5d768e8cd81fcf0ff9',1,'ABDMS2000::ABDMS2000AudioProcessorEditor']]],
-  ['acceptsmidi_2',['acceptsMidi',['../classABDMS2000_1_1ABDMS2000AudioProcessor.html#aee3405946be1f933cc609af013509cbc',1,'ABDMS2000::ABDMS2000AudioProcessor::acceptsMidi()'],['../classABDMS2000_1_1Tests_1_1BridgeTestProcessor.html#a81df88518ae37980e8c0031e0791c1ae',1,'ABDMS2000::Tests::BridgeTestProcessor::acceptsMidi()'],['../classABDMS2000_1_1Tests_1_1DummyProcessor.html#a8cbf1f5ed6bf4ffcc0a85de7248388a1',1,'ABDMS2000::Tests::DummyProcessor::acceptsMidi()']]],
+  ['acceptsmidi_2',['acceptsMidi',['../classABDMS2000_1_1ABDMS2000AudioProcessor.html#aee3405946be1f933cc609af013509cbc',1,'ABDMS2000::ABDMS2000AudioProcessor::acceptsMidi()'],['../classABDMS2000_1_1Tests_1_1BridgeTestProcessor.html#a81df88518ae37980e8c0031e0791c1ae',1,'ABDMS2000::Tests::BridgeTestProcessor::acceptsMidi()'],['../classABDMS2000_1_1Tests_1_1DummyProcessor.html#a8cbf1f5ed6bf4ffcc0a85de7248388a1',1,'ABDMS2000::Tests::DummyProcessor::acceptsMidi()'],['../classABDMS2000_1_1Tests_1_1TransferTests_1_1DummyProcessor.html#a49395df2b739dd2b64722b04ecf6d236',1,'ABDMS2000::Tests::TransferTests::DummyProcessor::acceptsMidi()']]],
   ['actionannounceshostmodel_3',['actionAnnouncesHostModel',['../namespaceABDMS2000.html#afad96cfeab1c378d0347126bbb029dfa',1,'ABDMS2000']]],
   ['actionanswershostinfo_4',['actionAnswersHostInfo',['../namespaceABDMS2000.html#ad03fa145b4d9af607c94843d09928bcd',1,'ABDMS2000']]],
-  ['advanceclock_5',['advanceClock',['../classABDMS2000_1_1ModSequencer.html#a1a034949c1dfa51bd22158205c6904c7',1,'ABDMS2000::ModSequencer']]],
-  ['advancestep_6',['advanceStep',['../classABDMS2000_1_1ModSequencer.html#a739cfc971e4af32d7cbac5924ecd8c8c',1,'ABDMS2000::ModSequencer']]],
+  ['addevent_5',['addEvent',['../classABDMS2000_1_1Tests_1_1TransferTests.html#a5053339db7c8d5e55b2d0e1c589828ed',1,'ABDMS2000::Tests::TransferTests']]],
+  ['advanceclock_6',['advanceClock',['../classABDMS2000_1_1ModSequencer.html#a1a034949c1dfa51bd22158205c6904c7',1,'ABDMS2000::ModSequencer']]],
   ['alldatadumppayloadsize_7',['allDataDumpPayloadSize',['../structABDMS2000_1_1MS2000HardwareProgram.html#aa0981365818cc286d9ccf082cbb50e9a',1,'ABDMS2000::MS2000HardwareProgram']]],
   ['allnotesoff_8',['allNotesOff',['../classABDMS2000_1_1SynthEngine.html#afb8b463450a3f3609e45913df4db9845',1,'ABDMS2000::SynthEngine::allNotesOff()'],['../classABDMS2000_1_1VoiceManager.html#ae942eaf17893be2009494eb7e7d9db64',1,'ABDMS2000::VoiceManager::allNotesOff()'],['../classABDMS2000_1_1Arpeggiator.html#a413354f48563fa5fdecae9e2d14bb674',1,'ABDMS2000::Arpeggiator::allNotesOff()'],['../classABDMS2000_1_1WasmEngineInstance.html#a2b1921eec2a665bbb91cbce4d809ae22',1,'ABDMS2000::WasmEngineInstance::allNotesOff()'],['../WasmBridge_8cpp.html#a0b92c1add9763effb18536f49430b368',1,'allNotesOff():&#160;WasmBridge.cpp'],['../WasmBridge_8h.html#a0b92c1add9763effb18536f49430b368',1,'allNotesOff():&#160;WasmBridge.cpp']]],
   ['announcehostmodelforaction_9',['announceHostModelForAction',['../namespaceABDMS2000.html#a84bf5f39069261f721edc3ce03b637fa',1,'ABDMS2000']]],
@@ -17,5 +17,6 @@ var searchData=
   ['applyblockparams_14',['applyBlockParams',['../classABDMS2000_1_1Voice.html#acb6c351c69e74d6883130f13e98d3ffb',1,'ABDMS2000::Voice::applyBlockParams()'],['../classABDMS2000_1_1VoiceManager.html#a3ce4ef4ebe149738a5a336938a297de7',1,'ABDMS2000::VoiceManager::applyBlockParams()']]],
   ['applymodseq_15',['applyModSeq',['../classABDMS2000_1_1WasmEngineInstance.html#a9daa4ec55ac000d9cb2a3cf15da47a02',1,'ABDMS2000::WasmEngineInstance']]],
   ['applyseqmodulation_16',['applySeqModulation',['../classABDMS2000_1_1SynthEngine.html#a402ab2d2fdf457530cb78ac71ab5b6d8',1,'ABDMS2000::SynthEngine']]],
-  ['arpeggiator_17',['Arpeggiator',['../classABDMS2000_1_1Arpeggiator.html#a216461800a4955c0bd2343b5a2fca3c0',1,'ABDMS2000::Arpeggiator']]]
+  ['apvts_17',['apvts',['../classABDMS2000_1_1Tests_1_1TransferTests.html#aa7550b5c0e01fa8831806a7d8e3f4cee',1,'ABDMS2000::Tests::TransferTests']]],
+  ['arpeggiator_18',['Arpeggiator',['../classABDMS2000_1_1Arpeggiator.html#add29f389d650580e32c10f3a8539b31e',1,'ABDMS2000::Arpeggiator']]]
 ];

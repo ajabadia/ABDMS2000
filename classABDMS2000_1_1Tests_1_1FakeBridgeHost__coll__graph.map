@@ -19,7 +19,7 @@
 <area shape="poly" id="edge8_Node000005_Node000009" title=" " alt="" coords="993,174,1099,184,1139,191,1161,200,1176,221,1181,243,1180,265,1175,286,1170,308,1168,329,1172,349,1185,369,1201,381,1220,392,1215,392,1198,386,1181,373,1167,351,1163,329,1164,307,1170,285,1174,264,1176,243,1171,223,1158,204,1138,196,1098,189,994,179"/>
 <area shape="rect" id="Node000010" href="$classABDMS2000_1_1ModSequencer.html" title="Mod sequencer de 6 pistas de 16 pasos." alt="" coords="774,215,979,242"/>
 <area shape="poly" id="edge10_Node000005_Node000010" title=" " alt="" coords="995,227,1093,237,1134,247,1161,261,1172,275,1176,289,1174,317,1173,344,1176,357,1185,369,1201,381,1220,391,1215,391,1198,385,1181,373,1171,359,1167,345,1169,317,1171,289,1167,277,1158,265,1132,252,1093,242,996,232"/>
-<area shape="rect" id="Node000011" href="$classABDMS2000_1_1Arpeggiator.html" title="Musical Arpeggiator with Tempo Sync, Octave Multi&#45;Range, and Swing." alt="" coords="784,271,969,298"/>
+<area shape="rect" id="Node000011" href="$classABDMS2000_1_1Arpeggiator.html" title="Compatibility adapter for ABDMS2000 delegating to abd::synth::GrooveArpeggiator (ABDShared::SynthCore..." alt="" coords="784,271,969,298"/>
 <area shape="poly" id="edge11_Node000005_Node000011" title=" " alt="" coords="984,287,1087,299,1131,309,1161,322,1171,334,1174,347,1177,359,1185,369,1220,388,1215,388,1182,373,1172,361,1169,348,1166,337,1158,327,1129,314,1087,304,985,292"/>
 <area shape="rect" id="Node000012" href="$classABDMS2000_1_1ModFX.html" title="Modulation FX Block for MS2000 (DSP56362 P:$0F48–$10A7)." alt="" coords="800,327,954,354"/>
 <area shape="poly" id="edge12_Node000005_Node000012" title=" " alt="" coords="969,346,1160,367,1238,382,1233,382,1159,372,969,351"/>

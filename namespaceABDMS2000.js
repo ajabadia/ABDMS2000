@@ -506,7 +506,6 @@ var namespaceABDMS2000 =
     [ "PluginProcStaticInit", "structABDMS2000_1_1PluginProcStaticInit.html", "structABDMS2000_1_1PluginProcStaticInit" ],
     [ "ABDMS2000AudioProcessor", "classABDMS2000_1_1ABDMS2000AudioProcessor.html", "classABDMS2000_1_1ABDMS2000AudioProcessor" ],
     [ "ScopeFloatingWindow", "classABDMS2000_1_1ScopeFloatingWindow.html", "classABDMS2000_1_1ScopeFloatingWindow" ],
-    [ "LCDScreenText", "structABDMS2000_1_1LCDScreenText.html", "structABDMS2000_1_1LCDScreenText" ],
     [ "LCDMenuFormatter", "classABDMS2000_1_1LCDMenuFormatter.html", "classABDMS2000_1_1LCDMenuFormatter" ],
     [ "FactoryPreset", "structABDMS2000_1_1FactoryPreset.html", "structABDMS2000_1_1FactoryPreset" ],
     [ "MS2000FactoryBank", "classABDMS2000_1_1MS2000FactoryBank.html", "classABDMS2000_1_1MS2000FactoryBank" ],
@@ -515,6 +514,7 @@ var namespaceABDMS2000 =
     [ "WasmEngineInstance", "classABDMS2000_1_1WasmEngineInstance.html", "classABDMS2000_1_1WasmEngineInstance" ],
     [ "DelayFX", "namespaceABDMS2000.html#ab540a80c411d11fa7b12a328065a2bdb", null ],
     [ "JsMessageSink", "namespaceABDMS2000.html#a7ac1eb104f7f9001f5da8ad185025364", null ],
+    [ "LCDScreenText", "namespaceABDMS2000.html#a0e0d248c3fae82d4dbaae4efccb1f5d2", null ],
     [ "Vocoder16Band", "namespaceABDMS2000.html#ab4a4dccad186f6feb7c462d9bd59836d", null ],
     [ "ArpType", "namespaceABDMS2000.html#a60e3bbeecb75743b3cffa5b2789f39b8", [
       [ "Up", "namespaceABDMS2000.html#a60e3bbeecb75743b3cffa5b2789f39b8a258f49887ef8d14ac268c92b02503aaa", null ],
@@ -720,7 +720,7 @@ var namespaceABDMS2000 =
     [ "kAKWFExtras", "namespaceABDMS2000.html#a1c2e54cfeed552cc57cf5f6ee749400e", null ],
     [ "kAllParameters", "namespaceABDMS2000.html#ad2280181df57f979e742d671d6a38a21", null ],
     [ "kBuildNumber", "namespaceABDMS2000.html#af2074416e5df5b0b08faf22b3e1fa8cd", null ],
-    [ "kBuildTimestamp", "namespaceABDMS2000.html#a02a72a892e307a2813f9f1e46c49869e", null ],
+    [ "kBuildStamp", "namespaceABDMS2000.html#a3cf3538063f23391539a67eab2c4ada4", null ],
     [ "kCanonicalMap", "namespaceABDMS2000.html#aee38d9ae0610be5b593b143c629a4d3b", null ],
     [ "kDWGSStandardNames", "namespaceABDMS2000.html#ab15dc6d9f3f9547021f69e4dfb77c2dc", null ],
     [ "kHostBridgeProtocol", "namespaceABDMS2000.html#ad6f2ac30b9badba1697d740972b64cee", null ],
@@ -738,7 +738,6 @@ var namespaceABDMS2000 =
     [ "kMS2000VocoderFreqs", "namespaceABDMS2000.html#a9fd219e360f735844cb28038a0e5b4cf", null ],
     [ "kProductName", "namespaceABDMS2000.html#a2a6036aec8f819044fc7d94d10c6db3e", null ],
     [ "kProphetVSNames", "namespaceABDMS2000.html#ab2a27890506359d4de6a6fd7ce4cecda", null ],
-    [ "kResolutionStepsPerBeat", "namespaceABDMS2000.html#a36f152df219048949b8bf516532d0baa", null ],
     [ "kVersionString", "namespaceABDMS2000.html#ad5194868aeecc75e8d673102674d47e4", null ],
     [ "s_procStaticInit", "namespaceABDMS2000.html#a19ddc8762d60eea919eeab28cfcb9443", null ]
 ];

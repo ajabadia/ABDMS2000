@@ -23,13 +23,12 @@ var searchData=
   ['basepitch_20',['basePitch',['../structABDMS2000_1_1Voice_1_1DiagnosticStats.html#ae85a4fde614cdbeb6ba83a1a86187061',1,'ABDMS2000::Voice::DiagnosticStats']]],
   ['bithi_21',['bitHi',['../structABDMS2000_1_1MS2000HardwareProgram_1_1Field.html#ad9ed9659ec9fe80d174c001b3da0159e',1,'ABDMS2000::MS2000HardwareProgram::Field']]],
   ['bitlo_22',['bitLo',['../structABDMS2000_1_1MS2000HardwareProgram_1_1Field.html#a1d820b29d63cc8002f49025e2ea5909c',1,'ABDMS2000::MS2000HardwareProgram::Field']]],
-  ['bouncedirection_5f_23',['bounceDirection_',['../classABDMS2000_1_1ModSequencer.html#a39a5092f7f068487939d3fd6be0f168e',1,'ABDMS2000::ModSequencer']]],
-  ['bpm_24',['bpm',['../structABDMS2000_1_1VoiceParameters.html#ace2edb234f1f9bc79bfc5b656b31620e',1,'ABDMS2000::VoiceParameters']]],
-  ['bpm_5f_25',['bpm_',['../classABDMS2000_1_1Arpeggiator.html#a129905cac57e1d8548d9994189f00c83',1,'ABDMS2000::Arpeggiator::bpm_'],['../classABDMS2000_1_1ModSequencer.html#a6bf6e9bb527d6f703f2ae12bc30e715b',1,'ABDMS2000::ModSequencer::bpm_']]],
-  ['bridge_26',['bridge',['../structABDMS2000_1_1Tests_1_1BridgeTestHarness.html#ab27b67d49c477a7477b3b6f2b9130246',1,'ABDMS2000::Tests::BridgeTestHarness']]],
-  ['bridge_5f_27',['bridge_',['../classABDMS2000_1_1ABDMS2000AudioProcessorEditor.html#a99370908b3a718d1b19d383175f141f5',1,'ABDMS2000::ABDMS2000AudioProcessorEditor']]],
-  ['buffer_5f_28',['buffer_',['../classABDMS2000_1_1HardwareEffects_1_1HardwareEnsemble.html#a1be19804c3f78f1afa55daf10b7d852e',1,'ABDMS2000::HardwareEffects::HardwareEnsemble']]],
-  ['bufferl_5f_29',['bufferL_',['../classABDMS2000_1_1HardwareEffects_1_1HardwareChorusFlanger.html#afaee3ce188ad904508d6a142266a60d3',1,'ABDMS2000::HardwareEffects::HardwareChorusFlanger::bufferL_'],['../classABDMS2000_1_1HardwareEffects_1_1HardwareDelay.html#af990b827ad2d9c818e1f7bf8f832037c',1,'ABDMS2000::HardwareEffects::HardwareDelay::bufferL_']]],
-  ['bufferr_5f_30',['bufferR_',['../classABDMS2000_1_1HardwareEffects_1_1HardwareChorusFlanger.html#a273c70189d92119277cf0d01e89cdedd',1,'ABDMS2000::HardwareEffects::HardwareChorusFlanger::bufferR_'],['../classABDMS2000_1_1HardwareEffects_1_1HardwareDelay.html#ae206f77287a642f9444e6b4e58d23e7f',1,'ABDMS2000::HardwareEffects::HardwareDelay::bufferR_']]],
-  ['busy_5f_31',['busy_',['../classABDMS2000_1_1MS2000IplUpdater.html#aafc13f2cfb341d43736b039c280da5cb',1,'ABDMS2000::MS2000IplUpdater']]]
+  ['bpm_23',['bpm',['../structABDMS2000_1_1VoiceParameters.html#ace2edb234f1f9bc79bfc5b656b31620e',1,'ABDMS2000::VoiceParameters']]],
+  ['bpm_5f_24',['bpm_',['../classABDMS2000_1_1ModSequencer.html#a6bf6e9bb527d6f703f2ae12bc30e715b',1,'ABDMS2000::ModSequencer']]],
+  ['bridge_25',['bridge',['../structABDMS2000_1_1Tests_1_1BridgeTestHarness.html#ab27b67d49c477a7477b3b6f2b9130246',1,'ABDMS2000::Tests::BridgeTestHarness']]],
+  ['bridge_5f_26',['bridge_',['../classABDMS2000_1_1ABDMS2000AudioProcessorEditor.html#a99370908b3a718d1b19d383175f141f5',1,'ABDMS2000::ABDMS2000AudioProcessorEditor']]],
+  ['buffer_5f_27',['buffer_',['../classABDMS2000_1_1HardwareEffects_1_1HardwareEnsemble.html#a1be19804c3f78f1afa55daf10b7d852e',1,'ABDMS2000::HardwareEffects::HardwareEnsemble']]],
+  ['bufferl_5f_28',['bufferL_',['../classABDMS2000_1_1HardwareEffects_1_1HardwareChorusFlanger.html#afaee3ce188ad904508d6a142266a60d3',1,'ABDMS2000::HardwareEffects::HardwareChorusFlanger::bufferL_'],['../classABDMS2000_1_1HardwareEffects_1_1HardwareDelay.html#af990b827ad2d9c818e1f7bf8f832037c',1,'ABDMS2000::HardwareEffects::HardwareDelay::bufferL_']]],
+  ['bufferr_5f_29',['bufferR_',['../classABDMS2000_1_1HardwareEffects_1_1HardwareChorusFlanger.html#a273c70189d92119277cf0d01e89cdedd',1,'ABDMS2000::HardwareEffects::HardwareChorusFlanger::bufferR_'],['../classABDMS2000_1_1HardwareEffects_1_1HardwareDelay.html#ae206f77287a642f9444e6b4e58d23e7f',1,'ABDMS2000::HardwareEffects::HardwareDelay::bufferR_']]],
+  ['busy_5f_30',['busy_',['../classABDMS2000_1_1MS2000IplUpdater.html#aafc13f2cfb341d43736b039c280da5cb',1,'ABDMS2000::MS2000IplUpdater']]]
 ];

@@ -1,3 +1,15 @@
 <map id="Gráfico de jerarquía de clases" name="Gráfico de jerarquía de clases">
-<area shape="rect" id="Node000000" href="$classconversion_1_1ParameterRegistry.html" title=" " alt="" coords="5,5,227,33"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="18,104,174,132"/>
+<area shape="rect" id="Node000001" href="$classABDMS2000_1_1ABDMS2000AudioProcessor.html" title=" " alt="" coords="254,195,480,239"/>
+<area shape="poly" id="edge1_Node000000_Node000001" title=" " alt="" coords="138,137,236,180,274,194,268,194,234,185,138,142"/>
+<area shape="rect" id="Node000004" href="$classABDMS2000_1_1Tests_1_1BridgeTestProcessor.html" title=" " alt="" coords="271,5,464,50"/>
+<area shape="poly" id="edge2_Node000000_Node000004" title=" " alt="" coords="142,96,234,60,275,49,271,52,236,65,144,100"/>
+<area shape="rect" id="Node000005" href="$classABDMS2000_1_1Tests_1_1DummyProcessor.html" title=" " alt="" coords="235,74,500,102"/>
+<area shape="poly" id="edge3_Node000000_Node000005" title=" " alt="" coords="189,105,241,101,237,103,191,110"/>
+<area shape="rect" id="Node000006" href="$classABDMS2000_1_1Tests_1_1TransferTests_1_1DummyProcessor.html" title=" " alt="" coords="266,125,468,170"/>
+<area shape="poly" id="edge4_Node000000_Node000006" title=" " alt="" coords="189,126,268,136,263,138,190,131"/>
+<area shape="rect" id="Node000002" href="$classABDMS2000_1_1BridgeHost.html" title=" " alt="" coords="5,232,187,260"/>
+<area shape="poly" id="edge5_Node000002_Node000001" title=" " alt="" coords="201,232,256,229,251,230,202,238"/>
+<area shape="rect" id="Node000003" href="$classABDMS2000_1_1Tests_1_1FakeBridgeHost.html" title=" " alt="" coords="242,263,493,291"/>
+<area shape="poly" id="edge6_Node000002_Node000003" title=" " alt="" coords="202,256,244,263,239,263,202,261"/>
 </map>

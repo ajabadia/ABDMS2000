@@ -1,7 +1,9 @@
 <map id="Source/DSP/Sequencer/ModSequencer.h" name="Source/DSP/Sequencer/ModSequencer.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,173,50"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="20,98,75,126"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="80,49,63,85,59,82,76,52"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="99,98,164,126"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="102,48,120,84,115,84,99,53"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="192,5,360,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,98,224,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="236,50,155,93,153,88,230,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="248,98,304,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="278,48,278,84,274,81,274,52"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="327,98,392,126"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="299,48,338,87,333,86,297,53"/>
 </map>

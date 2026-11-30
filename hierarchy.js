@@ -8,7 +8,8 @@ var hierarchy =
     [ "juce::AudioProcessor", null, [
       [ "ABDMS2000::ABDMS2000AudioProcessor", "classABDMS2000_1_1ABDMS2000AudioProcessor.html", null ],
       [ "ABDMS2000::Tests::BridgeTestProcessor", "classABDMS2000_1_1Tests_1_1BridgeTestProcessor.html", null ],
-      [ "ABDMS2000::Tests::DummyProcessor", "classABDMS2000_1_1Tests_1_1DummyProcessor.html", null ]
+      [ "ABDMS2000::Tests::DummyProcessor", "classABDMS2000_1_1Tests_1_1DummyProcessor.html", null ],
+      [ "ABDMS2000::Tests::TransferTests::DummyProcessor", "classABDMS2000_1_1Tests_1_1TransferTests_1_1DummyProcessor.html", null ]
     ] ],
     [ "juce::AudioProcessorEditor", null, [
       [ "ABDMS2000::ABDMS2000AudioProcessorEditor", "classABDMS2000_1_1ABDMS2000AudioProcessorEditor.html", null ]
@@ -47,7 +48,6 @@ var hierarchy =
     [ "ABDMS2000::HardwareEffects::HardwareVoiceDistortion", "classABDMS2000_1_1HardwareEffects_1_1HardwareVoiceDistortion.html", null ],
     [ "ABDMS2000::FirmwareTables::HardwareVoiceOutputFilterCoeffs", "structABDMS2000_1_1FirmwareTables_1_1HardwareVoiceOutputFilterCoeffs.html", null ],
     [ "ABDMS2000::LCDMenuFormatter", "classABDMS2000_1_1LCDMenuFormatter.html", null ],
-    [ "ABDMS2000::LCDScreenText", "structABDMS2000_1_1LCDScreenText.html", null ],
     [ "juce::AudioProcessorValueTreeState::Listener", null, [
       [ "ABDMS2000::MIDITelemetryManager", "classABDMS2000_1_1MIDITelemetryManager.html", null ]
     ] ],

@@ -92,14 +92,14 @@ $(function(){initNavTree('classABDMS2000_1_1Arpeggiator.html','','classABDMS2000
 </div><!--header-->
 <div class="contents">
 
-<p>Musical <a class="el" href="classABDMS2000_1_1Arpeggiator.html" title="Musical Arpeggiator with Tempo Sync, Octave Multi-Range, and Swing.">Arpeggiator</a> with Tempo Sync, Octave Multi-Range, and Swing.  
+<p>Compatibility adapter for <a class="el" href="namespaceABDMS2000.html">ABDMS2000</a> delegating to abd::synth::GrooveArpeggiator (ABDShared::SynthCore).  
  <a href="#details">Más...</a></p>
 
 <p><code>#include &lt;<a class="el" href="Arpeggiator_8h_source.html">Arpeggiator.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Métodos públicos</h2></td></tr>
-<tr class="memitem:a216461800a4955c0bd2343b5a2fca3c0" id="r_a216461800a4955c0bd2343b5a2fca3c0"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a216461800a4955c0bd2343b5a2fca3c0">Arpeggiator</a> ()=default</td></tr>
+<tr class="memitem:add29f389d650580e32c10f3a8539b31e" id="r_add29f389d650580e32c10f3a8539b31e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#add29f389d650580e32c10f3a8539b31e">Arpeggiator</a> () noexcept</td></tr>
 <tr class="memitem:ab21601f0ff83aced28ef3e3f4091bb0e" id="r_ab21601f0ff83aced28ef3e3f4091bb0e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab21601f0ff83aced28ef3e3f4091bb0e">prepare</a> (double sampleRate) noexcept</td></tr>
 <tr class="memitem:a77550bb665427c10f52ef0da4b4cd6a8" id="r_a77550bb665427c10f52ef0da4b4cd6a8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a77550bb665427c10f52ef0da4b4cd6a8">reset</a> () noexcept</td></tr>
 <tr class="memitem:a17d4bf1eaca34b27e02b9efcacc6d7a1" id="r_a17d4bf1eaca34b27e02b9efcacc6d7a1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a17d4bf1eaca34b27e02b9efcacc6d7a1">setEnabled</a> (bool enabled) noexcept</td></tr>
@@ -126,45 +126,17 @@ Métodos públicos</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Métodos públicos estáticos</h2></td></tr>
-<tr class="memitem:a5284f51774982fe2e77b2738ecb93a2a" id="r_a5284f51774982fe2e77b2738ecb93a2a"><td class="memItemLeft" align="right" valign="top">static float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5284f51774982fe2e77b2738ecb93a2a">syncResolutionToStepsPerBeat</a> (int idx) noexcept</td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
-Métodos privados</h2></td></tr>
-<tr class="memitem:ab2b892de13652448610e24c42018947d" id="r_ab2b892de13652448610e24c42018947d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab2b892de13652448610e24c42018947d">rebuildPattern</a> () noexcept</td></tr>
+<tr class="memitem:aa0a6797e7d129c90c3a14725918e2b37" id="r_aa0a6797e7d129c90c3a14725918e2b37"><td class="memItemLeft" align="right" valign="top">static float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa0a6797e7d129c90c3a14725918e2b37">syncResolutionToStepsPerBeat</a> (int idx) noexcept</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Atributos privados</h2></td></tr>
-<tr class="memitem:a3f20417bd4729282e7cda70b0d246010" id="r_a3f20417bd4729282e7cda70b0d246010"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3f20417bd4729282e7cda70b0d246010">sampleRate_</a> {44100.0}</td></tr>
-<tr class="memitem:a3441ab4be1f4ae1f576bcc4d6daacb69" id="r_a3441ab4be1f4ae1f576bcc4d6daacb69"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3441ab4be1f4ae1f576bcc4d6daacb69">enabled_</a> {false}</td></tr>
-<tr class="memitem:aebc559f999d9df1f83fa8d11265cd2e4" id="r_aebc559f999d9df1f83fa8d11265cd2e4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceABDMS2000.html#a60e3bbeecb75743b3cffa5b2789f39b8">ArpType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aebc559f999d9df1f83fa8d11265cd2e4">type_</a> {<a class="el" href="namespaceABDMS2000.html#a60e3bbeecb75743b3cffa5b2789f39b8a258f49887ef8d14ac268c92b02503aaa">ArpType::Up</a>}</td></tr>
-<tr class="memitem:a59bd398ec56399865ee315e38bcf8931" id="r_a59bd398ec56399865ee315e38bcf8931"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a59bd398ec56399865ee315e38bcf8931">octaveRange_</a> {1}</td></tr>
-<tr class="memitem:aafa11f9cb712acddf2851bab241c090f" id="r_aafa11f9cb712acddf2851bab241c090f"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aafa11f9cb712acddf2851bab241c090f">gateTime_</a> {0.8f}</td></tr>
-<tr class="memitem:a129905cac57e1d8548d9994189f00c83" id="r_a129905cac57e1d8548d9994189f00c83"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a129905cac57e1d8548d9994189f00c83">bpm_</a> {120.0f}</td></tr>
-<tr class="memitem:a1f41856db768b5bf82d5ce2d05e56adf" id="r_a1f41856db768b5bf82d5ce2d05e56adf"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1f41856db768b5bf82d5ce2d05e56adf">swingPercent_</a> {0.0f}</td></tr>
-<tr class="memitem:a9254e56799b0775e3e7a6c32a489f0df" id="r_a9254e56799b0775e3e7a6c32a489f0df"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9254e56799b0775e3e7a6c32a489f0df">latch_</a> {false}</td></tr>
-<tr class="memitem:a8f9757fa4432ac17df9d52fcb61335b8" id="r_a8f9757fa4432ac17df9d52fcb61335b8"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8f9757fa4432ac17df9d52fcb61335b8">keySync_</a> {true}</td></tr>
-<tr class="memitem:abc3b73f521570f372168d6b85244f9a6" id="r_abc3b73f521570f372168d6b85244f9a6"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abc3b73f521570f372168d6b85244f9a6">physicallyHeldCount_</a> {0}</td></tr>
-<tr class="memitem:a651881732fa4c720bd2ff8f5a45df186" id="r_a651881732fa4c720bd2ff8f5a45df186"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a651881732fa4c720bd2ff8f5a45df186">stepMask_</a> [8] {true, true, true, true, true, true, true, true}</td></tr>
-<tr class="memitem:a2ff58cca7c04b3c9b46d5df905378e1b" id="r_a2ff58cca7c04b3c9b46d5df905378e1b"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2ff58cca7c04b3c9b46d5df905378e1b">lastStep_</a> {8}</td></tr>
-<tr class="memitem:ac95cacd4c83947b4e616dd51c0b6b441" id="r_ac95cacd4c83947b4e616dd51c0b6b441"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac95cacd4c83947b4e616dd51c0b6b441">currentRhythmStep_</a> {0}</td></tr>
-<tr class="memitem:ad439ffa7f90573fa41749288032bbd1c" id="r_ad439ffa7f90573fa41749288032bbd1c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad439ffa7f90573fa41749288032bbd1c">stepMaskEnabled_</a> {true}</td></tr>
-<tr class="memitem:ae0e9460e9ff41f293e2ee3715cf76d6e" id="r_ae0e9460e9ff41f293e2ee3715cf76d6e"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae0e9460e9ff41f293e2ee3715cf76d6e">syncStepsPerBeat_</a> {16.0f}</td></tr>
-<tr class="memitem:a0a38ab149f05a8f4ef5fc5f46bb8b7a0" id="r_a0a38ab149f05a8f4ef5fc5f46bb8b7a0"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0a38ab149f05a8f4ef5fc5f46bb8b7a0">samplesPerStep_</a> {5512.5}</td></tr>
-<tr class="memitem:a82b0d19531736749f9c74cb1dd62c367" id="r_a82b0d19531736749f9c74cb1dd62c367"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a82b0d19531736749f9c74cb1dd62c367">stepSampleCounter_</a> {0.0}</td></tr>
-<tr class="memitem:afdf6762b3d371e9ab5b9801bbe480051" id="r_afdf6762b3d371e9ab5b9801bbe480051"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afdf6762b3d371e9ab5b9801bbe480051">totalStepsExecuted_</a> {0}</td></tr>
-<tr class="memitem:a6aa4a71112878a0d3e2c1ff6728c59c8" id="r_a6aa4a71112878a0d3e2c1ff6728c59c8"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6aa4a71112878a0d3e2c1ff6728c59c8">currentNoteActive_</a> {false}</td></tr>
-<tr class="memitem:a80c65746e5673748bce453cd9744a19f" id="r_a80c65746e5673748bce453cd9744a19f"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a80c65746e5673748bce453cd9744a19f">currentPlayingNote_</a> {-1}</td></tr>
-<tr class="memitem:a3b16eddf9b3599d64daf0508d173f5ba" id="r_a3b16eddf9b3599d64daf0508d173f5ba"><td class="memItemLeft" align="right" valign="top">std::vector&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3b16eddf9b3599d64daf0508d173f5ba">heldNotes_</a></td></tr>
-<tr class="memitem:a3d82fe27d87476d7885d8c9af9312129" id="r_a3d82fe27d87476d7885d8c9af9312129"><td class="memItemLeft" align="right" valign="top">std::vector&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3d82fe27d87476d7885d8c9af9312129">generatedPattern_</a></td></tr>
-<tr class="memitem:a692606042958f3c779dbda045cfec0aa" id="r_a692606042958f3c779dbda045cfec0aa"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a692606042958f3c779dbda045cfec0aa">patternIndex_</a> {0}</td></tr>
-<tr class="memitem:a1bdf3c2de36ecd5bdaf9286d844a1f50" id="r_a1bdf3c2de36ecd5bdaf9286d844a1f50"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1bdf3c2de36ecd5bdaf9286d844a1f50">patternDirection_</a> {true}</td></tr>
-<tr class="memitem:ac15bb089b2fc624a2b1ddd57359980ee" id="r_ac15bb089b2fc624a2b1ddd57359980ee"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac15bb089b2fc624a2b1ddd57359980ee">rngState_</a> {0x56781234}</td></tr>
+<tr class="memitem:ae5f591ec6554e120806ff3f600d9081d" id="r_ae5f591ec6554e120806ff3f600d9081d"><td class="memItemLeft" align="right" valign="top">abd::synth::GrooveArpeggiator&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae5f591ec6554e120806ff3f600d9081d">core_</a> {}</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
-<div class="textblock"><p>Musical <a class="el" href="classABDMS2000_1_1Arpeggiator.html" title="Musical Arpeggiator with Tempo Sync, Octave Multi-Range, and Swing.">Arpeggiator</a> with Tempo Sync, Octave Multi-Range, and Swing. </p>
+<div class="textblock"><p>Compatibility adapter for <a class="el" href="namespaceABDMS2000.html">ABDMS2000</a> delegating to abd::synth::GrooveArpeggiator (ABDShared::SynthCore). </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentación de constructores y destructores</h2>
-<a id="a216461800a4955c0bd2343b5a2fca3c0" name="a216461800a4955c0bd2343b5a2fca3c0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a216461800a4955c0bd2343b5a2fca3c0">&#9670;&#160;</a></span>Arpeggiator()</h2>
+<a id="add29f389d650580e32c10f3a8539b31e" name="add29f389d650580e32c10f3a8539b31e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#add29f389d650580e32c10f3a8539b31e">&#9670;&#160;</a></span>Arpeggiator()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -181,7 +153,7 @@ Atributos privados</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel default">default</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -207,7 +179,7 @@ Atributos privados</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -232,7 +204,7 @@ Atributos privados</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -257,7 +229,7 @@ Atributos privados</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -282,7 +254,7 @@ Atributos privados</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -307,7 +279,7 @@ Atributos privados</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -332,7 +304,7 @@ Atributos privados</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -357,7 +329,7 @@ Atributos privados</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -386,7 +358,7 @@ Atributos privados</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -411,7 +383,7 @@ Atributos privados</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -447,31 +419,6 @@ Atributos privados</h2></td></tr>
 
 </div>
 </div>
-<a id="ab2b892de13652448610e24c42018947d" name="ab2b892de13652448610e24c42018947d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab2b892de13652448610e24c42018947d">&#9670;&#160;</a></span>rebuildPattern()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void ABDMS2000::Arpeggiator::rebuildPattern </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
 <a id="a77550bb665427c10f52ef0da4b4cd6a8" name="a77550bb665427c10f52ef0da4b4cd6a8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a77550bb665427c10f52ef0da4b4cd6a8">&#9670;&#160;</a></span>reset()</h2>
 
@@ -490,7 +437,7 @@ Atributos privados</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -540,7 +487,7 @@ Atributos privados</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -615,7 +562,7 @@ Atributos privados</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -640,7 +587,7 @@ Atributos privados</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -719,7 +666,7 @@ Atributos privados</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -744,7 +691,7 @@ Atributos privados</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -769,7 +716,7 @@ Atributos privados</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -794,15 +741,15 @@ Atributos privados</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
 </div>
 </div>
-<a id="a5284f51774982fe2e77b2738ecb93a2a" name="a5284f51774982fe2e77b2738ecb93a2a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5284f51774982fe2e77b2738ecb93a2a">&#9670;&#160;</a></span>syncResolutionToStepsPerBeat()</h2>
+<a id="aa0a6797e7d129c90c3a14725918e2b37" name="aa0a6797e7d129c90c3a14725918e2b37"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0a6797e7d129c90c3a14725918e2b37">&#9670;&#160;</a></span>syncResolutionToStepsPerBeat()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -819,7 +766,7 @@ Atributos privados</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -827,8 +774,8 @@ Atributos privados</h2></td></tr>
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Documentación de datos miembro</h2>
-<a id="a129905cac57e1d8548d9994189f00c83" name="a129905cac57e1d8548d9994189f00c83"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a129905cac57e1d8548d9994189f00c83">&#9670;&#160;</a></span>bpm_</h2>
+<a id="ae5f591ec6554e120806ff3f600d9081d" name="ae5f591ec6554e120806ff3f600d9081d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae5f591ec6554e120806ff3f600d9081d">&#9670;&#160;</a></span>core_</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -837,535 +784,7 @@ Atributos privados</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">float ABDMS2000::Arpeggiator::bpm_ {120.0f}</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a6aa4a71112878a0d3e2c1ff6728c59c8" name="a6aa4a71112878a0d3e2c1ff6728c59c8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6aa4a71112878a0d3e2c1ff6728c59c8">&#9670;&#160;</a></span>currentNoteActive_</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool ABDMS2000::Arpeggiator::currentNoteActive_ {false}</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a80c65746e5673748bce453cd9744a19f" name="a80c65746e5673748bce453cd9744a19f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a80c65746e5673748bce453cd9744a19f">&#9670;&#160;</a></span>currentPlayingNote_</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">int ABDMS2000::Arpeggiator::currentPlayingNote_ {-1}</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="ac95cacd4c83947b4e616dd51c0b6b441" name="ac95cacd4c83947b4e616dd51c0b6b441"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac95cacd4c83947b4e616dd51c0b6b441">&#9670;&#160;</a></span>currentRhythmStep_</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">int ABDMS2000::Arpeggiator::currentRhythmStep_ {0}</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a3441ab4be1f4ae1f576bcc4d6daacb69" name="a3441ab4be1f4ae1f576bcc4d6daacb69"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3441ab4be1f4ae1f576bcc4d6daacb69">&#9670;&#160;</a></span>enabled_</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool ABDMS2000::Arpeggiator::enabled_ {false}</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="aafa11f9cb712acddf2851bab241c090f" name="aafa11f9cb712acddf2851bab241c090f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aafa11f9cb712acddf2851bab241c090f">&#9670;&#160;</a></span>gateTime_</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">float ABDMS2000::Arpeggiator::gateTime_ {0.8f}</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a3d82fe27d87476d7885d8c9af9312129" name="a3d82fe27d87476d7885d8c9af9312129"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3d82fe27d87476d7885d8c9af9312129">&#9670;&#160;</a></span>generatedPattern_</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::vector&lt;int&gt; ABDMS2000::Arpeggiator::generatedPattern_</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a3b16eddf9b3599d64daf0508d173f5ba" name="a3b16eddf9b3599d64daf0508d173f5ba"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3b16eddf9b3599d64daf0508d173f5ba">&#9670;&#160;</a></span>heldNotes_</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::vector&lt;int&gt; ABDMS2000::Arpeggiator::heldNotes_</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a8f9757fa4432ac17df9d52fcb61335b8" name="a8f9757fa4432ac17df9d52fcb61335b8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8f9757fa4432ac17df9d52fcb61335b8">&#9670;&#160;</a></span>keySync_</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool ABDMS2000::Arpeggiator::keySync_ {true}</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a2ff58cca7c04b3c9b46d5df905378e1b" name="a2ff58cca7c04b3c9b46d5df905378e1b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2ff58cca7c04b3c9b46d5df905378e1b">&#9670;&#160;</a></span>lastStep_</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">int ABDMS2000::Arpeggiator::lastStep_ {8}</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a9254e56799b0775e3e7a6c32a489f0df" name="a9254e56799b0775e3e7a6c32a489f0df"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9254e56799b0775e3e7a6c32a489f0df">&#9670;&#160;</a></span>latch_</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool ABDMS2000::Arpeggiator::latch_ {false}</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a59bd398ec56399865ee315e38bcf8931" name="a59bd398ec56399865ee315e38bcf8931"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a59bd398ec56399865ee315e38bcf8931">&#9670;&#160;</a></span>octaveRange_</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">int ABDMS2000::Arpeggiator::octaveRange_ {1}</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a1bdf3c2de36ecd5bdaf9286d844a1f50" name="a1bdf3c2de36ecd5bdaf9286d844a1f50"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1bdf3c2de36ecd5bdaf9286d844a1f50">&#9670;&#160;</a></span>patternDirection_</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool ABDMS2000::Arpeggiator::patternDirection_ {true}</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a692606042958f3c779dbda045cfec0aa" name="a692606042958f3c779dbda045cfec0aa"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a692606042958f3c779dbda045cfec0aa">&#9670;&#160;</a></span>patternIndex_</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">size_t ABDMS2000::Arpeggiator::patternIndex_ {0}</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="abc3b73f521570f372168d6b85244f9a6" name="abc3b73f521570f372168d6b85244f9a6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abc3b73f521570f372168d6b85244f9a6">&#9670;&#160;</a></span>physicallyHeldCount_</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">int ABDMS2000::Arpeggiator::physicallyHeldCount_ {0}</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="ac15bb089b2fc624a2b1ddd57359980ee" name="ac15bb089b2fc624a2b1ddd57359980ee"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac15bb089b2fc624a2b1ddd57359980ee">&#9670;&#160;</a></span>rngState_</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">uint32_t ABDMS2000::Arpeggiator::rngState_ {0x56781234}</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a3f20417bd4729282e7cda70b0d246010" name="a3f20417bd4729282e7cda70b0d246010"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3f20417bd4729282e7cda70b0d246010">&#9670;&#160;</a></span>sampleRate_</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">double ABDMS2000::Arpeggiator::sampleRate_ {44100.0}</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a0a38ab149f05a8f4ef5fc5f46bb8b7a0" name="a0a38ab149f05a8f4ef5fc5f46bb8b7a0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0a38ab149f05a8f4ef5fc5f46bb8b7a0">&#9670;&#160;</a></span>samplesPerStep_</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">double ABDMS2000::Arpeggiator::samplesPerStep_ {5512.5}</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a651881732fa4c720bd2ff8f5a45df186" name="a651881732fa4c720bd2ff8f5a45df186"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a651881732fa4c720bd2ff8f5a45df186">&#9670;&#160;</a></span>stepMask_</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool ABDMS2000::Arpeggiator::stepMask_[8] {true, true, true, true, true, true, true, true}</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="ad439ffa7f90573fa41749288032bbd1c" name="ad439ffa7f90573fa41749288032bbd1c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad439ffa7f90573fa41749288032bbd1c">&#9670;&#160;</a></span>stepMaskEnabled_</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool ABDMS2000::Arpeggiator::stepMaskEnabled_ {true}</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a82b0d19531736749f9c74cb1dd62c367" name="a82b0d19531736749f9c74cb1dd62c367"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a82b0d19531736749f9c74cb1dd62c367">&#9670;&#160;</a></span>stepSampleCounter_</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">double ABDMS2000::Arpeggiator::stepSampleCounter_ {0.0}</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a1f41856db768b5bf82d5ce2d05e56adf" name="a1f41856db768b5bf82d5ce2d05e56adf"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1f41856db768b5bf82d5ce2d05e56adf">&#9670;&#160;</a></span>swingPercent_</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">float ABDMS2000::Arpeggiator::swingPercent_ {0.0f}</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="ae0e9460e9ff41f293e2ee3715cf76d6e" name="ae0e9460e9ff41f293e2ee3715cf76d6e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae0e9460e9ff41f293e2ee3715cf76d6e">&#9670;&#160;</a></span>syncStepsPerBeat_</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">float ABDMS2000::Arpeggiator::syncStepsPerBeat_ {16.0f}</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="afdf6762b3d371e9ab5b9801bbe480051" name="afdf6762b3d371e9ab5b9801bbe480051"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afdf6762b3d371e9ab5b9801bbe480051">&#9670;&#160;</a></span>totalStepsExecuted_</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">uint32_t ABDMS2000::Arpeggiator::totalStepsExecuted_ {0}</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="aebc559f999d9df1f83fa8d11265cd2e4" name="aebc559f999d9df1f83fa8d11265cd2e4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aebc559f999d9df1f83fa8d11265cd2e4">&#9670;&#160;</a></span>type_</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="namespaceABDMS2000.html#a60e3bbeecb75743b3cffa5b2789f39b8">ArpType</a> ABDMS2000::Arpeggiator::type_ {<a class="el" href="namespaceABDMS2000.html#a60e3bbeecb75743b3cffa5b2789f39b8a258f49887ef8d14ac268c92b02503aaa">ArpType::Up</a>}</td>
+          <td class="memname">abd::synth::GrooveArpeggiator ABDMS2000::Arpeggiator::core_ {}</td>
         </tr>
       </table>
   </td>
