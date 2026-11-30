@@ -1,4 +1,5 @@
 #pragma once
+#include "SynthCore/ControlSequencer.h"
 #include <array>
 #include <cstdint>
 
@@ -159,7 +160,7 @@ class ModSequencer
     float getTrackOutput(size_t trackIndex) const noexcept;
     int getCurrentStepIndex(size_t trackIndex) const noexcept
     {
-        return currentStep_[trackIndex % NUM_TRACKS];
+        return cores_[trackIndex % NUM_TRACKS].getCurrentStep();
     }
 
   private:
@@ -168,21 +169,10 @@ class ModSequencer
     float bpm_ {120.0f};
     std::array<float, 2> syncStepsPerBeat_ {4.0f, 4.0f};  // Default: 1/16 (4 steps per beat) por timbre
 
-    std::array<double, 2> samplesPerStep_ {5512.5, 5512.5};
-    std::array<double, 2> stepSampleCounter_ {0.0, 0.0};
-
     std::array<ModSeqTrack, NUM_TRACKS> tracks_ {};
-    std::array<int, NUM_TRACKS> currentStep_ {0, 0, 0, 0, 0, 0};
-    std::array<bool, NUM_TRACKS> bounceDirection_ {
-        true, true, true, true, true, true};  // true = forward, false = backward
+    std::array<abd::synth::ControlSequencer, NUM_TRACKS> cores_ {};
 
-    // Slew limiters for Smooth mode
-    std::array<float, NUM_TRACKS> smoothedOutput_ {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
-    double slewMultiplier_ {0.99};
-
-    uint32_t rngState_ {0x12345678};
-
-    void advanceStep(size_t firstTrack = 0, size_t count = NUM_TRACKS) noexcept;
+    void syncTrackCore(size_t trackIndex) noexcept;
 };
 
 }  // namespace ABDMS2000
