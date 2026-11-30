@@ -26,6 +26,8 @@ function makeProgram() {
   for (let i = 0; i < PATCH_SIZE; i++) data[i] = (i * 37 + 13) & 0xFF;
 
   data.set(new TextEncoder().encode(NAME.padEnd(12, ' ')), 0x00);
+  data[0x0E] = 0; // MS2000 leaves 0x0E/0x0F zero (non-zero indicates microKORG arp)
+  data[0x0F] = 0;
 
   data[PATCH_SIZE - 2] = 0xFF; // byte 252: travels in the partial group
   data[PATCH_SIZE - 1] = 0xA5; // byte 253: travels in the partial group
@@ -34,13 +36,13 @@ function makeProgram() {
 
 /** F0 42 30 58 40 [no-pad packed program] F7 — what a real MS2000 sends. */
 function makeRealSingleDump(program) {
-  // Korg-order no-pad pack, identical to the C++ packer on the wire.
+  // Korg-order no-pad pack, identical to korg7to8.js / C++ packer on the wire.
   const packed = [];
   for (let i = 0; i < program.length; i += 7) {
     const count = Math.min(7, program.length - i);
     let control = 0;
     for (let j = 0; j < count; j++) {
-      if ((program[i + j] & 0x80) !== 0) control |= 1 << (6 - j);
+      if ((program[i + j] & 0x80) !== 0) control |= 1 << j;
     }
     packed.push(control);
     for (let j = 0; j < count; j++) packed.push(program[i + j] & 0x7F);

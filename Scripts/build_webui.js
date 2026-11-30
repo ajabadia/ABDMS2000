@@ -10,10 +10,10 @@
 // ficheros ni se reescriben ni cambian de mtime. Un build de las mismas fuentes
 // ensena la misma version, igual que la huella del .wasm.
 //
-// Que NO tenga `--check` sigue siendo deliberado: el sello es correcto tanto si
-// cambia como si no. Lo que necesita guardia (que el contrato generado y la
-// huella del wasm cuadren con el binario) lo cubre
-// `Scripts/check_wasm_fingerprint.js`.
+// SIN-GUARDIA: Este script es un build que estampa el sello de version cuando
+// cambian las entradas, por lo que no aplica un modo de comprobacion en seco.
+// Lo que necesita guardia (que el contrato generado y la huella del wasm
+// cuadren con el binario) lo cubre `Scripts/check_wasm_fingerprint.js`.
 //
 // La huella del .wasm NO va en esos dos ficheros precisamente para no heredar el
 // sello: vive en `WebUI/src/contracts/wasmFingerprint.js`, que solo depende del
