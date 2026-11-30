@@ -52,7 +52,7 @@ describe('UX Master Plan & MS2000 Functional Parity (UX-1 .. UX-3)', () => {
 
       const syx = generateMS2000SysExBuffer(first.params, first.name);
       expect(syx).toBeInstanceOf(Uint8Array);
-      expect(syx.length).toBe(288);
+      expect(syx.length).toBe(297);
       expect(first.params.eqLowGain).toBeGreaterThanOrEqual(0);
       expect(first.params.eqLowGain).toBeLessThanOrEqual(127);
       expect(typeof first.params.pitchTranspose).toBe('number');
@@ -71,11 +71,11 @@ describe('UX Master Plan & MS2000 Functional Parity (UX-1 .. UX-3)', () => {
     it('embeds the contextual raw payload in the existing MS2000 SysEx buffer format', () => {
       const program = FACTORY_PROGRAMS[0];
       const buffer = generateMS2000SysExBuffer(program.params, program.name, 1, program);
-      expect(buffer).toHaveLength(288);
+      expect(buffer).toHaveLength(297);
       expect(buffer[0]).toBe(0xf0);
       expect(buffer[4]).toBe(0x40);
       expect(buffer.slice(5, 5 + 254)).toEqual(program.raw254);
-      expect(buffer[287]).toBe(0xf7);
+      expect(buffer[296]).toBe(0xf7);
     });
 
     it('re-encodes the timbre layout when switching between synth and vocoder modes', () => {

@@ -41,7 +41,7 @@ describe('LCD notices outside the strip', () => {
     });
     expect(buildEngineProfileNotice({ modeIndex: 2 })).toEqual({
       line1: 'MODE: ADVANCED',
-      line2: '16V 512-DWGS ALL',
+      line2: '32V 512-DWGS ALL',
     });
     // Out of range clamps instead of returning undefined text
     expect(buildEngineProfileNotice({ modeIndex: 9 }).line1).toBe('MODE: ADVANCED');
@@ -69,8 +69,8 @@ describe('LCD notices outside the strip', () => {
       line2: 'SINGLE / MONO',
     });
     expect(buildVoiceAssignNotice({ mode: 1, voiceCount: 4 }).line2).toBe('POLY (4 VOICES)');
-    expect(buildVoiceAssignNotice({ mode: 1, voiceCount: 16 }).line2).toBe('POLY (16 VOICES)');
-    expect(buildVoiceAssignNotice({ mode: 2, voiceCount: 16 }).line2).toBe('UNISON (16 VOICES)');
+    expect(buildVoiceAssignNotice({ mode: 1, voiceCount: 32 }).line2).toBe('POLY (32 VOICES)');
+    expect(buildVoiceAssignNotice({ mode: 2, voiceCount: 32 }).line2).toBe('UNISON (32 VOICES)');
   });
 
   it('app.js and LcdProgrammer print these through the shared builders', () => {

@@ -1,5 +1,8 @@
 #pragma once
-#include <cstdint>
+
+#include "SynthCore/GrooveArpeggiator.h"
+
+#include <algorithm>
 #include <vector>
 
 namespace ABDMS2000
@@ -17,118 +20,72 @@ enum class ArpType
 
 struct ArpNoteEvent
 {
-    int midiNote {60};
-    float velocity {0.8f};
-    bool isNoteOn {true};
+    int midiNote { 60 };
+    float velocity { 0.8f };
+    bool isNoteOn { true };
 };
 
 /**
- * @brief Musical Arpeggiator with Tempo Sync, Octave Multi-Range, and Swing.
+ * @brief Compatibility adapter for ABDMS2000 delegating to abd::synth::GrooveArpeggiator (ABDShared::SynthCore).
  */
 class Arpeggiator
 {
-  public:
-    Arpeggiator() = default;
-
-    void prepare(double sampleRate) noexcept;
-    void reset() noexcept;
-
-    void setEnabled(bool enabled) noexcept
+public:
+    Arpeggiator() noexcept
     {
-        enabled_ = enabled;
-    }
-    bool isEnabled() const noexcept
-    {
-        return enabled_;
+        core_.setPatternLength(8);
+        core_.setPatternMaskEnabled(true);
+        core_.setKeySync(true);
+        core_.setGateTime(0.8f);
+        core_.setSyncResolution(3);
     }
 
-    void setType(ArpType type) noexcept
+    static float syncResolutionToStepsPerBeat(int idx) noexcept
     {
-        type_ = type;
-    }
-    void setOctaveRange(int octaves1to4) noexcept;
-    void setGateTime(float gate0to1) noexcept;
-    void setTempoBPM(float bpm) noexcept;
-
-    // Tempo Sync resolution: index 0..15 (MS2000 SysEx canonical)
-    // 0=1/48, 3=1/16, 7=1/4, 11=1/1, 15=4/1
-    void setSyncResolution(int idx) noexcept;
-    static float syncResolutionToStepsPerBeat(int idx) noexcept;
-    void setLatch(bool latch) noexcept;
-    void setSwing(float swingPercent) noexcept;
-    float getSwing() const noexcept { return swingPercent_; }
-    void setKeySync(bool keySync) noexcept
-    {
-        keySync_ = keySync;
+        return abd::synth::GrooveArpeggiator::syncResolutionToStepsPerBeat(idx);
     }
 
-    // microKORG / Advanced 8-Step Rhythm Mask
+    void prepare(double sampleRate) noexcept { core_.prepare(sampleRate); }
+    void reset() noexcept { core_.reset(); }
+
+    void setEnabled(bool enabled) noexcept { core_.setEnabled(enabled); }
+    [[nodiscard]] bool isEnabled() const noexcept { return core_.isEnabled(); }
+
+    void setType(ArpType type) noexcept;
+    void setOctaveRange(int octaves1to4) noexcept { core_.setOctaveRange(std::clamp(octaves1to4, 1, 4)); }
+    void setGateTime(float gate0to1) noexcept { core_.setGateTime(std::clamp(gate0to1, 0.05f, 1.0f)); }
+    void setTempoBPM(float bpm) noexcept { core_.setTempoBPM(bpm); }
+    void setSyncResolution(int idx) noexcept { core_.setSyncResolution(idx); }
+    void setLatch(bool latch) noexcept
+    {
+        core_.setLatchMode(latch ? abd::synth::GrooveLatchMode::LatchReArm : abd::synth::GrooveLatchMode::Off);
+    }
+    void setSwing(float swingPercent) noexcept { core_.setSwingPercent(swingPercent); }
+    [[nodiscard]] float getSwing() const noexcept { return core_.getSwingPercent(); }
+    void setKeySync(bool keySync) noexcept { core_.setKeySync(keySync); }
+
     void setStepMask(int stepIdx, bool active) noexcept
     {
         if (stepIdx >= 0 && stepIdx < 8)
-            stepMask_[stepIdx] = active;
+            core_.setStepActive(stepIdx, active);
     }
-    bool getStepMask(int stepIdx) const noexcept
+    [[nodiscard]] bool getStepMask(int stepIdx) const noexcept
     {
-        return (stepIdx >= 0 && stepIdx < 8) ? stepMask_[stepIdx] : true;
+        return (stepIdx >= 0 && stepIdx < 8) ? core_.isStepActive(stepIdx) : true;
     }
-    void setLastStep(int lastStep) noexcept
-    {
-        lastStep_ = (lastStep >= 1 && lastStep <= 8) ? lastStep : 8;
-    }
-    int getLastStep() const noexcept
-    {
-        return lastStep_;
-    }
-    void setStepMaskEnabled(bool enabled) noexcept
-    {
-        stepMaskEnabled_ = enabled;
-    }
-    bool isStepMaskEnabled() const noexcept
-    {
-        return stepMaskEnabled_;
-    }
+    void setLastStep(int lastStep) noexcept { core_.setPatternLength(std::clamp(lastStep, 1, 8)); }
+    [[nodiscard]] int getLastStep() const noexcept { return core_.getPatternLength(); }
+    void setStepMaskEnabled(bool enabled) noexcept { core_.setPatternMaskEnabled(enabled); }
+    [[nodiscard]] bool isStepMaskEnabled() const noexcept { return core_.isPatternMaskEnabled(); }
 
-    void noteOn(int midiNote, float velocity) noexcept;
-    void noteOff(int midiNote) noexcept;
-    void allNotesOff() noexcept;
+    void noteOn(int midiNote, float velocity) noexcept { core_.noteOn(midiNote, velocity); }
+    void noteOff(int midiNote) noexcept { core_.noteOff(midiNote); }
+    void allNotesOff() noexcept { core_.allNotesOff(); }
 
-    // Check if a note should be triggered or released at current sample step
-    bool processStep(int numSamples, std::vector<ArpNoteEvent> &outEvents) noexcept;
+    bool processStep(int numSamples, std::vector<ArpNoteEvent>& outEvents) noexcept;
 
-  private:
-    double sampleRate_ {44100.0};
-    bool enabled_ {false};
-    ArpType type_ {ArpType::Up};
-    int octaveRange_ {1};
-    float gateTime_ {0.8f};
-    float bpm_ {120.0f};
-    float swingPercent_ {0.0f};  // Swing -100..+100%
-    bool latch_ {false};
-    bool keySync_ {true};
-    int physicallyHeldCount_ {0};
-
-    // microKORG 8-step rhythm mask state
-    bool stepMask_[8] {true, true, true, true, true, true, true, true};
-    int lastStep_ {8};
-    int currentRhythmStep_ {0};
-    bool stepMaskEnabled_ {true};
-
-    float syncStepsPerBeat_ {16.0f};  // Default: 1/16 (16 steps per beat)
-    double samplesPerStep_ {5512.5};
-    double stepSampleCounter_ {0.0};
-    uint32_t totalStepsExecuted_ {0};  // Contador global de pasos para swing
-    bool currentNoteActive_ {false};
-    int currentPlayingNote_ {-1};
-
-    std::vector<int> heldNotes_;
-    std::vector<int> generatedPattern_;
-    size_t patternIndex_ {0};
-    bool patternDirection_ {true};  // true = up, false = down
-
-    uint32_t rngState_ {0x56781234};
-
-    void rebuildPattern() noexcept;
+private:
+    abd::synth::GrooveArpeggiator core_ {};
 };
 
-}  // namespace ABDMS2000
+} // namespace ABDMS2000

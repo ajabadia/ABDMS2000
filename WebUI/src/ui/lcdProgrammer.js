@@ -7,6 +7,7 @@
 
 import { paramStore } from '../contracts/paramStore.js';
 import { PARAM_LOOKUP } from '../contracts/registry.gen.js';
+import { formatArpResolutionDisplay } from '../contracts/arpResolution.js';
 import { FACTORY_PROGRAMS, generateMS2000SysExHex, encodeHardwareProgram254 } from '../contracts/factoryPresets.js';
 import { buildEditTimbreNotice } from '../contracts/lcdNotices.js';
 import { buildWriteCompletedNotice } from '@abdsynths/shared/components';
@@ -1125,8 +1126,9 @@ export class LcdProgrammer {
       const voc = Math.round(paramStore.values.get('synthVocoderMode') || 0);
       const tm = voc === 1 ? 3 : Math.round(paramStore.values.get('timbreMode') || 0);
       const modeBadge = VOICE_MODE_NAMES[tm] || 'SINGLE';
-      const bpm = Math.round(paramStore.values.get('arpTempo') ?? 120);
-      this.line2Elem.textContent = `${p.cat} · ${modeBadge} [T${this.activeTimbre}]  ♩=${bpm}`;
+      // Show arp resolution on LCD echo with profile awareness
+      const arpVal = Math.round(paramStore.values.get('arpResolution') ?? 3);
+      this.line2Elem.textContent = `${p.cat} · ${modeBadge} [T${this.activeTimbre}] ♩=${bpm}  Res:${formatArpResolutionDisplay(arpVal, paramStore.get('synthMode') || 0)}`;
     } else {
       // Edit Parameter Menu Mode
       const page = this.menuPages[this.currentPageIndex];

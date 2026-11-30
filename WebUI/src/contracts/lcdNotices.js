@@ -12,7 +12,7 @@ export function buildEditTimbreNotice({ timbre = 1 } = {}) {
 const ENGINE_PROFILE_NOTICES = [
   { line1: 'MODE: KORG MS2000', line2: '4V 16B-VOC MSEQ' },
   { line1: 'MODE: microKORG', line2: '4V 8CH-VOC 8ARP' },
-  { line1: 'MODE: ADVANCED', line2: '16V 512-DWGS ALL' },
+  { line1: 'MODE: ADVANCED', line2: '32V 512-DWGS ALL' },
 ];
 
 export function buildEngineProfileNotice({ modeIndex = 0 } = {}) {

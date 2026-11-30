@@ -1,6 +1,6 @@
-// @vitest-environment jsdom
-/**
- * liveSysExInspectorMS2000.test.js
+/** @vitest-environment jsdom */
+/** 
+ * liveSysExInspectorMS2000.test.js 
  * Verificación de integración del LiveSysExInspector flotante transversal en ABDMS2000.
  */
 
@@ -17,16 +17,16 @@ import {
 } from '@abdsynths/shared/components';
 
 describe('LiveSysExInspector — ABDMS2000 Integration', () => {
-  it('generateMS2000SysExBuffer produce un buffer de 288 bytes válido para MS2000', () => {
+  it('generateMS2000SysExBuffer produce un buffer de 297 bytes válido para MS2000', () => {
     const buf = generateMS2000SysExBuffer({ filterCutoff: 100, osc1Wave: 2 }, 'TestPatch');
     expect(buf).toBeInstanceOf(Uint8Array);
-    expect(buf.length).toBe(288);
+    expect(buf.length).toBe(297);
     expect(buf[0]).toBe(0xf0);
     expect(buf[1]).toBe(0x42); // Korg ID
     expect(buf[2]).toBe(0x30); // Global Ch
     expect(buf[3]).toBe(0x58); // MS2000 Model ID
     expect(buf[4]).toBe(0x40); // 1 Program Dump
-    expect(buf[287]).toBe(0xf7); // EOX
+    expect(buf[296]).toBe(0xf7); // EOX at last position
 
     // Header decoding
     const decoded = decodeSysExHeader(buf);
@@ -67,7 +67,7 @@ describe('LiveSysExInspector — ABDMS2000 Integration', () => {
     expect(inspector.rootEl.classList.contains('sysex-inspector--floating')).toBe(true);
 
     const sizeBadge = inspector.rootEl.querySelector('.sysex-inspector__badge--size');
-    expect(sizeBadge.textContent).toBe('288 B');
+    expect(sizeBadge.textContent).toBe('297 B');
 
     // Botón de popout (desacoplamiento a ventana externa para multimonitor)
     const popoutBtn = inspector.rootEl.querySelector('.sysex-inspector__btn--popout');

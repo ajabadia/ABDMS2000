@@ -110,6 +110,15 @@ export function decodeHardwareProgram254(raw, index = 0) {
     arpGate,
     arpResolution,
     arpLastStep: 8,
+    // KBD Octave: byte 0x25, signed -3..+3 conversion
+    // raw[0x25] unsigned byte: 0→-3, 3→0, 6→+3
+    // Only set if explicitly provided in paramsMap (preserves source)
+    kbdOctave: (function() {
+  let val = raw[0x25];
+  if (val >= 128) val -= 256;
+  return Math.max(-3, Math.min(3, val));
+})(),
+    synthMode: ((raw[0x0e] || 0) & 0xf8) === 0 && ((raw[0x0f] || 0) !== 0 || (raw[0x0e] || 0) !== 0) ? 1 : 0,
     arpStep1: 1, arpStep2: 1, arpStep3: 1, arpStep4: 1,
     arpStep5: 1, arpStep6: 1, arpStep7: 1, arpStep8: 1,
     vocoderCarrierSrc: 0,
@@ -571,6 +580,14 @@ export function encodeHardwareProgram254(paramsMap = {}, progName = 'Init Prog',
     output.set(encodedName, 0);
   }
 
+  // Re-encode kbdOctave if explicitly set in currentParams to ensure correct byte value
+  if ('kbdOctave' in (currentParams || {})) {
+    const kbdOctaveVal = Number(currentParams.kbdOctave);
+    const clamped = kbdOctaveVal < 0 ? 256 + kbdOctaveVal : kbdOctaveVal;
+    const kbdOctaveByte = Math.max(0, Math.min(255, Math.round(clamped)));
+    output[0x25] = kbdOctaveByte;
+  }
+
   const baselineRaw = encodeHardwareProgram254FromParams(sourceProgram.params, sourceName);
   const candidateRaw = encodeHardwareProgram254FromParams(currentParams, progName);
   for (const [paramId, value] of Object.entries(currentParams)) {
@@ -589,12 +606,12 @@ export function encodeHardwareProgram254(paramsMap = {}, progName = 'Init Prog',
 }
 
 /**
- * Generate a 288-byte Korg MS2000 Current Program Dump SysEx Uint8Array buffer
+ * Generate a 297-byte Korg MS2000 Current Program Dump SysEx Uint8Array buffer (frame format with arpeggio support)
  * (F0 42 3g 58 40 + 254-byte complete hardware program + padding + F7) for any parameter map.
  */
 export function generateMS2000SysExBuffer(paramsMap, progName = 'Init Prog', midiChannel = 1, sourceProgram = null) {
   const raw254 = encodeHardwareProgram254(paramsMap, progName, sourceProgram);
-  const bytes = new Uint8Array(288);
+  const bytes = new Uint8Array(297);
   const chNibble = Math.max(0, Math.min(15, (Math.round(Number(midiChannel) || 1) - 1)));
   // Header: F0 42 3g 58 40 (Korg ID: 42, Global Ch: 30+g, Model MS2000: 58, Current Program Dump: 40)
   bytes[0] = 0xF0;
@@ -603,7 +620,8 @@ export function generateMS2000SysExBuffer(paramsMap, progName = 'Init Prog', mid
   bytes[3] = 0x58;
   bytes[4] = 0x40;
   bytes.set(raw254, 5);
-  bytes[287] = 0xF7;
+
+  bytes[296] = 0xF7;
   return bytes;
 }
 

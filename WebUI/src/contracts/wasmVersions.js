@@ -7,6 +7,7 @@
 // binario no salio de un build de este checkout.
 
 export const WASM_VERSIONS = Object.freeze({
+  "2388b97c848c7ed978a1d4669ad14c8d1fa30f893f95c936b1fd3c9968cde9db": "2026.11.30.1023",
   "a080adf644c4af9c8e8c7a714b4d09b788350527aeb1e7ed8a91f0e7364daa69": "2026.11.09.1258",
   "f65fafbc2d8565d7c6c3a6da834b494cb4e6b68717a7429161c43bb0ba9077ea": "2026.11.09.1609"
 });

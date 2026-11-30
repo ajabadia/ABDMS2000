@@ -3,34 +3,25 @@
 #include <array>
 #include <cmath>
 #include <string>
+#include <SynthCore/LcdTextFormatter.h>
 #include "../DSP/Oscillators/DWGSTables.h"
 
 namespace ABDMS2000
 {
 
-struct LCDScreenText
-{
-    std::string line1;  // Exactly 16 characters
-    std::string line2;  // Exactly 16 characters
-};
+using LCDScreenText = abd::synth::LcdScreenLines;
 
 class LCDMenuFormatter
 {
   public:
     static std::string pad16(const std::string &str)
     {
-        if (str.length() >= 16)
-            return str.substr(0, 16);
-        return str + std::string(16 - str.length(), ' ');
+        return abd::synth::LcdTextFormatter::pad(str, 16);
     }
 
     static LCDScreenText formatPlayMode(const std::string &bank, int progNum, const std::string &progName)
     {
-        // Line 1: Prog: A11
-        std::string l1 = "Prog: " + bank + std::to_string(progNum);
-        // Line 2: [Init Synth   ]
-        std::string l2 = "[" + progName + "]";
-        return {pad16(l1), pad16(l2)};
+        return abd::synth::LcdTextFormatter::formatPlayMode(bank, progNum, progName, 16);
     }
 
     static LCDScreenText formatParameter(const std::string &rawParamId, float value)
